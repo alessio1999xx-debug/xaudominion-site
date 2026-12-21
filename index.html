@@ -597,6 +597,35 @@ footer{background:linear-gradient(180deg,#0a101f,#05080f)}
 @media(prefers-reduced-motion:reduce){
   .hero-logo-mark,.hero-logo-glow,.hero-logo-ring{animation:none}
 }
+
+/* ---------- mobile menu ---------- */
+.nav-burger{display:none;flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:rgba(212,175,55,.07);padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.nav-burger span{display:block;width:20px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:transform .3s ease,opacity .3s ease}
+nav.menu-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.menu-open .nav-burger span:nth-child(2){opacity:0}
+nav.menu-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - 64px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:rgba(7,11,23,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line2);box-shadow:0 34px 60px rgba(0,0,0,.55);padding:10px 16px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+nav.menu-open .mobile-menu{display:block;animation:menuIn .32s ease}
+@keyframes menuIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.mobile-menu a.mm-link{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 10px;min-height:54px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16.5px;border-bottom:1px solid rgba(212,175,55,.12)}
+.mobile-menu a.mm-link small{display:block;color:var(--faint);font-weight:500;font-size:13px;margin-top:1px}
+.mobile-menu a.mm-link .mm-arr{flex:none;color:var(--gold);font-size:19px;line-height:1}
+.mobile-menu a.mm-link:active{background:rgba(212,175,55,.09);border-radius:10px}
+.mobile-menu .mm-cta{width:100%;margin-top:16px}
+body.menu-open{overflow:hidden}
+@media(max-width:920px){
+  .nav-burger{display:flex;margin-left:10px}
+  .nav-cta{margin-left:auto}
+}
+@media(max-width:560px){
+  .nav-in{padding:0 14px}
+  .nav-cta{right:68px}
+  .nav-burger{position:absolute;right:14px;top:10px;margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  nav.menu-open .mobile-menu{animation:none}
+  .nav-burger span{transition:none}
+}
 </style>
 </head>
 <body>
@@ -655,6 +684,20 @@ footer{background:linear-gradient(180deg,#0a101f,#05080f)}
       <a href="#affiliazione">Affiliazione</a>
     </div>
     <a class="btn btn-gold btn-sm nav-cta" href="https://t.me/+DIKzxBa9LGJhOTA0" target="_blank" rel="noopener">Telegram<span class="cta-long">&nbsp;gratuito</span></a>
+    <button class="nav-burger" id="navBurger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" aria-label="Menu sezioni">
+    <a class="mm-link" href="#come-opera"><span>Come opera<small>La strategia sull'oro, senza griglia né martingala</small></span><span class="mm-arr">›</span></a>
+    <a class="mm-link" href="#track-record"><span>Track record<small>La curva della strategia, drawdown incluso</small></span><span class="mm-arr">›</span></a>
+    <a class="mm-link" href="#sistemi"><span>Sistemi sviluppati<small>HedgeMaster e Quantum Confluence</small></span><span class="mm-arr">›</span></a>
+    <a class="mm-link" href="#simulatore"><span>Simulatore Copy<small>Prova capitale, rischio e settimane</small></span><span class="mm-arr">›</span></a>
+    <a class="mm-link" href="#mentore"><span>Mentore pre-ingresso<small>Controlla il trade prima di entrare</small></span><span class="mm-arr">›</span></a>
+    <a class="mm-link" href="#copytrading"><span>Copytrading<small>Gratuito, fee solo sui profitti</small></span><span class="mm-arr">›</span></a>
+    <a class="mm-link" href="#sala"><span>Sala idee<small>Idee operative e livelli in tempo reale</small></span><span class="mm-arr">›</span></a>
+    <a class="mm-link" href="#chi-sono"><span>Chi sono<small>AlessioFX, trader e programmatore</small></span><span class="mm-arr">›</span></a>
+    <a class="mm-link" href="#faq"><span>FAQ<small>Le domande più frequenti</small></span><span class="mm-arr">›</span></a>
+    <a class="mm-link" href="#affiliazione"><span>Affiliazione<small>40% su sala idee e HedgeMaster</small></span><span class="mm-arr">›</span></a>
+    <a class="btn btn-gold mm-cta" href="https://t.me/+DIKzxBa9LGJhOTA0" target="_blank" rel="noopener">Entra nel canale Telegram gratuito</a>
   </div>
 </nav>
 
@@ -1349,6 +1392,32 @@ footer{background:linear-gradient(180deg,#0a101f,#05080f)}
 "use strict";
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- mobile menu ---------- */
+var navEl = document.querySelector("nav");
+var burger = document.getElementById("navBurger");
+var mobileMenu = document.getElementById("mobileMenu");
+function setMenu(open){
+  navEl.classList.toggle("menu-open", open);
+  document.body.classList.toggle("menu-open", open);
+  burger.setAttribute("aria-expanded", open ? "true" : "false");
+  burger.setAttribute("aria-label", open ? "Chiudi il menu" : "Apri il menu");
+}
+burger.addEventListener("click", function(){
+  setMenu(!navEl.classList.contains("menu-open"));
+});
+mobileMenu.addEventListener("click", function(e){
+  if(e.target.closest("a")) setMenu(false);
+});
+document.addEventListener("click", function(e){
+  if(navEl.classList.contains("menu-open") && !navEl.contains(e.target)) setMenu(false);
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && navEl.classList.contains("menu-open")){ setMenu(false); burger.focus(); }
+});
+window.addEventListener("resize", function(){
+  if(window.innerWidth > 920 && navEl.classList.contains("menu-open")) setMenu(false);
+});
 
 /* ---------- ticker ---------- */
 var words = ["XAU/USD","Strategia manuale","Niente griglia","Niente martingala","Stop loss e take profit","Trailing stop e step","Copytrading gratuito","Fee solo sui profitti","Mentore pre-ingresso","Sala idee"];
