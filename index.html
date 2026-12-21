@@ -566,6 +566,26 @@ footer{background:linear-gradient(180deg,#0a101f,#05080f)}
 .hero-method span{background:rgba(13,22,40,.66)}
 .hero-method span.no{background:rgba(248,113,113,.08)}
 
+/* nav with Affiliazione: tighten so all eight items stay on one line */
+@media(max-width:1180px){
+  .nav-in{gap:16px;padding:0 16px}
+  .nav-links a{padding:10px 8px;font-size:14px}
+  .nav-links a::after{left:8px;right:8px}
+  .logo-mark{width:40px;height:40px}
+  .logo-name{font-size:16.5px;letter-spacing:.1em}
+  .nav-cta{margin-left:2px;padding:10px 16px}
+  .cta-long{display:none}
+}
+@media(max-width:1020px){
+  .nav-in{gap:10px}
+  .nav-links{gap:2px}
+  .nav-links a{padding:10px 6px;font-size:13px}
+  .nav-links a::after{left:6px;right:6px}
+  .logo{gap:8px}
+  .logo-mark{width:36px;height:36px}
+  .logo-name{font-size:15px;letter-spacing:.06em}
+}
+@media(max-width:920px){.nav-links{display:none}.nav-cta{margin-left:auto}}
 @media(max-width:760px){
   .hero{padding-top:112px}
   .hero-logo{width:112px;margin-bottom:20px}
@@ -632,6 +652,7 @@ footer{background:linear-gradient(180deg,#0a101f,#05080f)}
       <a href="#copytrading">Copytrading</a>
       <a href="#sala">Sala</a>
       <a href="#faq">FAQ</a>
+      <a href="#affiliazione">Affiliazione</a>
     </div>
     <a class="btn btn-gold btn-sm nav-cta" href="https://t.me/+DIKzxBa9LGJhOTA0" target="_blank" rel="noopener">Telegram<span class="cta-long">&nbsp;gratuito</span></a>
   </div>
