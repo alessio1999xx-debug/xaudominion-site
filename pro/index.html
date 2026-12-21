@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Mentore Pro XAU Dominion: voto 0–10 prima dell'ingresso, storico permanente, statistiche per fascia di voto e performance reale dei tuoi setup.">
+<link rel="icon" href="data:,">
+<title>Mentore Pro · XAU Dominion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0908; --bg2:#12100d; --card:#171410; --card2:#1d1913;
+  --line:rgba(232,197,110,.16); --line2:rgba(255,255,255,.08);
+  --ink:#f5efe3; --muted:#b8ae9a; --faint:#8a8171;
+  --gold:#e8c56e; --gold2:#c9a24b; --gold-soft:rgba(232,197,110,.12);
+  --green:#3ddc97; --amber:#ffc24d; --orange:#ff9a4d; --red:#ff5d6c;
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Manrope",system-ui,sans-serif; line-height:1.55;
+  padding-bottom:calc(64px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(720px 420px at 85% -80px, rgba(232,197,110,.14), transparent 65%),
+    radial-gradient(560px 380px at -10% 30%, rgba(201,162,75,.07), transparent 60%),
+    linear-gradient(180deg,#0d0b09 0%, #0a0908 40%);
+}
+.wrap{position:relative; z-index:1; max-width:880px; margin:0 auto; padding:22px 18px 40px}
+h1,h2,h3{line-height:1.12; margin:0}
+button{font:inherit; cursor:pointer; min-height:44px}
+input{font:inherit}
+a{color:var(--gold)}
+.gold{color:var(--gold)}
+.serif{font-family:"Cormorant Garamond",serif; font-style:italic; font-weight:600; letter-spacing:.01em}
+.pill{display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border:1px solid var(--line);
+  border-radius:999px; background:var(--gold-soft); color:var(--gold); font-size:.82rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--gold); box-shadow:0 0 12px var(--gold)}
+.card{background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:var(--radius); padding:24px 20px}
+.cta{display:inline-flex; align-items:center; justify-content:center; gap:10px; width:100%;
+  padding:15px 22px; border:0; border-radius:14px; font-weight:800; font-size:1rem; text-decoration:none;
+  background:linear-gradient(135deg,#f0d48a,#c9a24b); color:#241a05; box-shadow:0 10px 30px rgba(201,162,75,.28)}
+.cta:active{transform:translateY(1px)}
+.cta.ghost{background:transparent; color:var(--ink); border:1px solid var(--line2); box-shadow:none}
+.cta.ghost:hover{border-color:var(--line); color:var(--gold)}
+.micro{color:var(--faint); font-size:.85rem; text-align:center; margin:12px 0 0}
+.hint{color:var(--muted); margin:10px 0 0}
+.kicker{color:var(--gold); font-size:.8rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px}
+
+/* ---------- lock ---------- */
+.lock{min-height:calc(100dvh - 130px); display:flex; flex-direction:column; justify-content:center; padding:18px 0 8px}
+.lock .pill{align-self:flex-start}
+.lock h1{font-size:clamp(2.1rem,8vw,3.4rem); font-weight:800; letter-spacing:-.02em; margin:18px 0 0}
+.lock .sub{color:var(--muted); font-size:1.05rem; max-width:34em; margin:16px 0 0}
+.lock .sub strong{color:var(--ink)}
+.lock-card{margin-top:28px}
+.lock-card h2{font-size:1.25rem}
+.code-row{display:flex; flex-direction:column; gap:12px; margin-top:18px}
+.code-input{width:100%; padding:16px; border-radius:14px; border:1px solid var(--line2);
+  background:#0d0b09; color:var(--ink); font-size:1.05rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; text-align:center; min-height:56px}
+.code-input:focus{outline:2px solid var(--gold2); outline-offset:1px; border-color:transparent}
+.code-input::placeholder{color:var(--faint); letter-spacing:.04em}
+.lock-msg{display:none; margin-top:16px; padding:14px 16px; border-radius:14px; font-size:.95rem}
+.lock-msg.show{display:block}
+.lock-msg.err{background:rgba(255,93,108,.1); border:1px solid rgba(255,93,108,.35); color:#ffd7db}
+.lock-msg strong{color:#fff}
+.lock-msg .cta{margin-top:12px}
+.lock-feats{display:grid; grid-template-columns:1fr; gap:10px; margin-top:22px}
+.lock-feats div{display:flex; gap:12px; align-items:flex-start; color:var(--muted); font-size:.95rem}
+.lock-feats svg{flex:none; color:var(--gold); margin-top:2px}
+.lock-feats strong{color:var(--ink)}
+@media(min-width:640px){ .lock-feats{grid-template-columns:1fr 1fr} .code-row{flex-direction:row} .code-row .cta{width:auto; flex:none; padding-left:30px; padding-right:30px} }
+
+/* ---------- app ---------- */
+.topbar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:8px}
+.access-chip{display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px;
+  border:1px solid var(--line); background:var(--gold-soft); color:var(--gold); font-size:.85rem; font-weight:700}
+.link-btn{background:none; border:0; color:var(--muted); font-weight:700; padding:10px 6px; text-decoration:underline; text-underline-offset:3px}
+.link-btn:hover{color:var(--gold)}
+.hero{padding:14px 0 6px}
+.hero h1{font-size:clamp(1.9rem,6.5vw,2.9rem); font-weight:800; letter-spacing:-.02em}
+.hero p{color:var(--muted); max-width:36em; margin:12px 0 0}
+.nav{display:flex; gap:8px; flex-wrap:wrap; margin:20px 0 16px}
+.nav a{padding:10px 16px; min-height:44px; display:inline-flex; align-items:center; border-radius:999px;
+  border:1px solid var(--line2); color:var(--muted); text-decoration:none; font-weight:700; font-size:.92rem}
+.nav a:hover{color:var(--gold); border-color:var(--line)}
+
+.progress-row{display:flex; align-items:center; gap:12px; margin-bottom:18px}
+.back-btn{flex:none; width:44px; height:44px; border-radius:12px; border:1px solid var(--line2);
+  background:transparent; color:var(--ink); display:flex; align-items:center; justify-content:center}
+.progress-track{flex:1; height:8px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden}
+.progress-fill{height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,var(--gold2),var(--gold)); transition:width .45s ease}
+.step-count{color:var(--muted); font-weight:800; font-size:.9rem; min-width:52px; text-align:right}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
+.chip{padding:5px 12px; border-radius:999px; border:1px solid var(--line2); color:var(--muted); font-size:.82rem; font-weight:700}
+.chip.long{color:var(--green); border-color:rgba(61,220,151,.4)}
+.chip.short{color:var(--red); border-color:rgba(255,93,108,.4)}
+.step{display:none}
+.step.active{display:block; animation:fade .35s ease}
+@keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+.step h2{font-size:clamp(1.35rem,5vw,1.8rem); font-weight:800; letter-spacing:-.01em}
+.mode-grid{display:grid; gap:14px; margin-top:20px}
+@media(min-width:640px){ .mode-grid{grid-template-columns:1fr 1fr} }
+.mode-card{text-align:left; padding:20px; border-radius:16px; border:1px solid var(--line2); background:#100e0b; color:var(--ink); width:100%}
+.mode-card:hover{border-color:var(--gold2)}
+.mode-card.featured{border-color:var(--line); background:linear-gradient(180deg,rgba(232,197,110,.1),#100e0b)}
+.mode-badge{display:inline-block; padding:4px 10px; border-radius:999px; background:var(--gold-soft); color:var(--gold);
+  font-size:.75rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; margin-bottom:12px}
+.mode-card h3{font-size:1.2rem}
+.mode-card p{color:var(--muted); font-size:.94rem; margin:8px 0 0}
+.mode-go{display:inline-flex; align-items:center; gap:8px; margin-top:16px; color:var(--gold); font-weight:800}
+.options{display:grid; gap:10px; margin-top:20px}
+@media(min-width:640px){ .options.cols2{grid-template-columns:1fr 1fr} .options.cols3{grid-template-columns:1fr 1fr 1fr} }
+.opt{position:relative; text-align:left; width:100%; padding:16px 44px 16px 16px; border-radius:14px;
+  border:1px solid var(--line2); background:#100e0b; color:var(--ink)}
+.opt:hover{border-color:var(--gold2)}
+.opt.selected{border-color:var(--gold); background:var(--gold-soft)}
+.opt .t{font-weight:800; font-size:1.02rem}
+.opt .d{color:var(--muted); font-size:.9rem; margin-top:3px}
+.opt .sym{display:block; color:var(--gold); font-weight:800; letter-spacing:.08em; font-size:.8rem; margin-bottom:4px}
+.opt .check{position:absolute; right:14px; top:50%; transform:translateY(-50%) scale(.6); width:24px; height:24px;
+  border-radius:50%; background:var(--gold); color:#241a05; display:flex; align-items:center; justify-content:center; opacity:0; transition:.2s}
+.opt.selected .check{opacity:1; transform:translateY(-50%) scale(1)}
+.risk-display{text-align:center; margin-top:22px}
+.risk-display .val{font-size:3rem; font-weight:800; line-height:1}
+.risk-display .lbl{color:var(--faint); font-size:.85rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-top:6px}
+.risk-verdict{text-align:center; font-weight:700; margin-top:12px; min-height:1.5em}
+input[type=range]{width:100%; accent-color:var(--gold2); height:44px; margin:6px 0 0}
+.risk-presets{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:6px 0 18px}
+.preset{padding:10px 16px; border-radius:999px; border:1px solid var(--line2); background:transparent; color:var(--muted); font-weight:800}
+.preset.selected{border-color:var(--gold); color:var(--gold); background:var(--gold-soft)}
+.capital-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin-bottom:18px; color:var(--muted); font-weight:700}
+.capital-row input{width:130px; padding:12px; border-radius:12px; border:1px solid var(--line2); background:#0d0b09; color:var(--ink); font-weight:800; text-align:center; min-height:48px}
+.eur-risk{color:var(--gold); font-weight:800}
+.analyze-list{list-style:none; padding:0; margin:22px 0 4px; display:grid; gap:12px}
+.analyze-list li{display:flex; gap:12px; align-items:center; color:var(--faint); font-weight:700}
+.analyze-list .ic{flex:none; width:28px; height:28px; border-radius:50%; border:1px solid var(--line2);
+  display:flex; align-items:center; justify-content:center; color:transparent}
+.analyze-list li.doing{color:var(--ink)}
+.analyze-list li.doing .ic{border-color:var(--gold)}
+.analyze-list li.done{color:var(--muted)}
+.analyze-list li.done .ic{background:var(--gold); color:#241a05; border-color:var(--gold)}
+
+/* result */
+.result-head{text-align:center}
+.gauge-wrap{position:relative; max-width:320px; margin:6px auto 0}
+.gauge-wrap svg{width:100%; height:auto; display:block}
+.gauge-center{position:absolute; left:0; right:0; bottom:6px; text-align:center}
+.gauge-score{font-size:3.4rem; font-weight:800; line-height:1}
+.gauge-score small{font-size:1.3rem; color:var(--faint)}
+.gauge-lbl{color:var(--faint); font-size:.8rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; margin-top:4px}
+.verdict{font-size:1.55rem; font-weight:800; margin-top:14px}
+.verdict-sub{color:var(--muted); max-width:32em; margin:8px auto 0}
+.result-chips{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px}
+.breakdown{margin-top:24px; display:grid; gap:10px}
+.bd-row{display:grid; grid-template-columns:118px 1fr 38px; gap:12px; align-items:center; font-size:.9rem}
+.bd-row .name{color:var(--muted); font-weight:700}
+.bd-track{height:9px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden}
+.bd-fill{height:100%; width:0; border-radius:99px; transition:width .9s ease}
+.bd-row .pts{font-weight:800; text-align:right}
+.notes{margin-top:22px; display:grid; gap:10px}
+.note{display:flex; gap:12px; padding:14px 16px; border-radius:14px; border:1px solid var(--line2); background:#100e0b; animation:fade .4s ease both}
+.note .ic{flex:none; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-top:1px}
+.note.bad .ic{background:rgba(255,93,108,.16); color:var(--red)}
+.note.warn .ic{background:rgba(255,194,77,.16); color:var(--amber)}
+.note.good .ic{background:rgba(61,220,151,.14); color:var(--green)}
+.note span{color:var(--muted)}
+.action-plan{margin-top:22px; padding:18px; border-radius:16px; border:1px solid var(--line); background:var(--gold-soft)}
+.action-plan h3{display:flex; gap:10px; align-items:center; color:var(--gold); font-size:1.05rem}
+.action-plan ol{margin:12px 0 0; padding-left:22px; display:grid; gap:8px; color:var(--ink)}
+.result-actions{display:grid; gap:10px; margin-top:22px}
+@media(min-width:640px){ .result-actions{grid-template-columns:1fr 1fr} }
+
+/* sections */
+section.block{margin-top:44px}
+section.block>h2{font-size:clamp(1.6rem,5.5vw,2.2rem); font-weight:800; letter-spacing:-.015em}
+.lead{color:var(--muted); max-width:38em; margin:12px 0 0}
+.lead strong{color:var(--ink)}
+.stats-grid{display:grid; gap:14px; margin-top:20px}
+@media(min-width:640px){ .stats-grid{grid-template-columns:1fr 1fr 1fr} }
+.band-card{padding:18px; border-radius:16px; border:1px solid var(--line2); background:var(--card)}
+.band-card .band-t{font-weight:800; font-size:.95rem; letter-spacing:.04em; text-transform:uppercase}
+.band-card .big{font-size:2rem; font-weight:800; margin-top:8px; line-height:1.05}
+.band-card .rows{margin-top:12px; display:grid; gap:6px; color:var(--muted); font-size:.92rem}
+.band-card .rows b{color:var(--ink)}
+.history-head{display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:flex-start}
+.history-avg{text-align:right}
+.history-avg .v{font-size:2.2rem; font-weight:800; color:var(--gold); line-height:1}
+.history-avg .l{color:var(--faint); font-size:.78rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin-top:4px}
+.mini-chart{display:flex; align-items:flex-end; gap:6px; height:110px; margin-top:20px; padding:14px 12px 8px;
+  border:1px solid var(--line2); border-radius:14px; background:#100e0b}
+.h-col{flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end; min-width:0}
+.h-score{font-size:.75rem; font-weight:800}
+.h-track{width:100%; max-width:30px; height:64px; display:flex; align-items:flex-end; background:rgba(255,255,255,.05); border-radius:6px; overflow:hidden}
+.h-fill{display:block; width:100%; border-radius:6px 6px 0 0}
+.empty{border:1px dashed var(--line); border-radius:16px; padding:26px 20px; text-align:center; color:var(--muted); margin-top:20px}
+.empty strong{color:var(--ink); display:block; font-size:1.05rem; margin-bottom:6px}
+.history-list{display:grid; gap:10px; margin-top:18px}
+.h-row{border:1px solid var(--line2); border-radius:14px; background:#100e0b; padding:14px 16px}
+.h-top{display:flex; gap:12px; align-items:center; justify-content:space-between}
+.h-what{font-weight:800}
+.h-when{color:var(--faint); font-size:.85rem; margin-top:2px}
+.h-sc{font-size:1.5rem; font-weight:800; flex:none}
+.h-sc small{font-size:.85rem; color:var(--faint)}
+.outcome{margin-top:12px; padding-top:12px; border-top:1px solid var(--line2)}
+.outcome .lbl{color:var(--muted); font-size:.88rem; font-weight:700; margin-bottom:10px}
+.outcome-form{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.seg{display:inline-flex; border:1px solid var(--line2); border-radius:12px; overflow:hidden}
+.seg button{padding:10px 16px; background:transparent; border:0; color:var(--muted); font-weight:800}
+.seg button.on-win{background:rgba(61,220,151,.18); color:var(--green)}
+.seg button.on-lose{background:rgba(255,93,108,.16); color:var(--red)}
+.r-input{display:inline-flex; align-items:center; gap:6px; color:var(--muted); font-weight:700}
+.r-input input{width:82px; padding:11px; border-radius:12px; border:1px solid var(--line2); background:#0d0b09; color:var(--ink); font-weight:800; text-align:center; min-height:44px}
+.small-btn{padding:10px 16px; border-radius:12px; border:1px solid var(--gold2); background:var(--gold-soft); color:var(--gold); font-weight:800}
+.small-btn.plain{border-color:var(--line2); background:transparent; color:var(--muted)}
+.outcome-done{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between}
+.badge{display:inline-flex; padding:6px 12px; border-radius:999px; font-weight:800; font-size:.88rem}
+.badge.win{background:rgba(61,220,151,.15); color:var(--green)}
+.badge.lose{background:rgba(255,93,108,.14); color:var(--red)}
+.danger-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; align-items:center}
+.danger-row .note-txt{color:var(--faint); font-size:.88rem}
+
+/* cost */
+.cost-grid{display:grid; gap:14px; margin-top:20px}
+@media(min-width:760px){ .cost-grid{grid-template-columns:1.15fr .85fr} }
+.cost-control{margin-top:18px}
+.cost-control .row{display:flex; justify-content:space-between; font-weight:700; color:var(--muted)}
+.cost-control .row .val{color:var(--gold); font-weight:800}
+.cost-outputs{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:20px}
+.cost-out{border:1px solid var(--line2); border-radius:14px; padding:14px 10px; text-align:center; background:#100e0b}
+.cost-out .v{font-size:1.25rem; font-weight:800; color:var(--red)}
+.cost-out .l{color:var(--faint); font-size:.78rem; margin-top:4px; line-height:1.35}
+@media(max-width:480px){ .cost-outputs{grid-template-columns:1fr} .cost-out{display:flex; justify-content:space-between; align-items:center; text-align:left; padding:14px 16px} .cost-out .l{margin:0; max-width:55%} }
+.scenario{border:1px solid var(--line2); border-radius:16px; padding:18px; background:var(--card); margin-bottom:14px}
+.scenario .tag{color:var(--gold); font-size:.78rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase}
+.scenario h4{margin:8px 0 0; font-size:1.05rem}
+.scenario p{color:var(--muted); margin:8px 0 0; font-size:.95rem}
+.recovery-rows{display:grid; gap:8px; margin-top:12px}
+.recovery-row{display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:.92rem; padding:10px 12px; border:1px solid var(--line2); border-radius:12px; background:#100e0b}
+.recovery-row strong{color:var(--ink); text-align:right}
+.cost-note{color:var(--faint); font-size:.88rem; margin-top:16px}
+.disclaimer{margin-top:44px; border:1px solid rgba(255,93,108,.3); background:rgba(255,93,108,.06);
+  border-radius:16px; padding:18px; color:#e8d9d4; font-size:.94rem}
+.disclaimer strong{color:#fff}
+footer{margin-top:28px; text-align:center; color:var(--faint); font-size:.9rem; line-height:1.7}
+footer .brand{color:var(--gold); font-weight:800; letter-spacing:.06em}
+.sticky-disclaimer{position:fixed; left:0; right:0; bottom:0; z-index:20; text-align:center;
+  padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  background:rgba(10,9,8,.92); backdrop-filter:blur(8px); border-top:1px solid var(--line);
+  color:var(--muted); font-size:.8rem}
+.sticky-disclaimer strong{color:var(--gold)}
+.toast{position:fixed; left:50%; bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  transform:translate(-50%,16px); z-index:30; max-width:min(92vw,480px); padding:13px 18px; border-radius:14px;
+  background:#241d12; border:1px solid var(--line); color:var(--ink); font-weight:700; text-align:center;
+  opacity:0; pointer-events:none; transition:.3s}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+[hidden]{display:none !important}
+@media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ============ SCHERMATA CODICE ============ -->
+  <div id="lockView" class="lock">
+    <span class="pill"><span class="dot"></span> Mentore Pro · XAU Dominion</span>
+    <h1>La memoria dei tuoi trade, <span class="serif gold">senza sconti.</span></h1>
+    <p class="sub">Voto 0–10 prima dell'ingresso, <strong>storico permanente</strong>, statistiche per fascia di voto e la performance vera dei tuoi setup: quanto rendono i tuoi 8+ e quanto ti costano i sotto-5.</p>
+
+    <div class="card lock-card">
+      <h2>Inserisci il tuo codice personale</h2>
+      <p class="hint">Il codice ti è stato consegnato in chat dopo l'attivazione. Resta salvato su questo dispositivo fino alla scadenza.</p>
+      <form class="code-row" id="codeForm">
+        <input class="code-input" id="codeInput" type="text" placeholder="IL-TUO-CODICE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Codice personale Mentore Pro">
+        <button class="cta" type="submit">Sblocca Mentore Pro</button>
+      </form>
+      <div class="lock-msg err" id="lockMsg" role="alert"></div>
+      <p class="micro">Non hai ancora un codice? <a href="https://t.me/D3mon99" target="_blank" rel="noopener">Scrivimi su Telegram</a> e scrivi <strong>PRO</strong>: attivazione e codice in pochi minuti.</p>
+    </div>
+
+    <div class="lock-feats">
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg><span><strong>Storico permanente</strong> — ogni voto salvato con data, strumento e direzione.</span></div>
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span><strong>Performance per fascia</strong> — registra esito e R, scopri dove guadagni davvero.</span></div>
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8"/></svg><span><strong>Checklist XAU Dominion</strong> — i 10 controlli specifici per l'oro.</span></div>
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/></svg><span><strong>Zero promesse</strong> — disciplina misurabile, non segnali né guadagni garantiti.</span></div>
+    </div>
+  </div>
+
+  <!-- ============ APP PRO ============ -->
+  <div id="appView" hidden>
+    <div class="topbar">
+      <span class="access-chip" id="accessChip">Accesso Pro attivo</span>
+      <button class="link-btn" id="changeCodeBtn" type="button">Usa un altro codice</button>
+    </div>
+
+    <header class="hero">
+      <span class="pill"><span class="dot"></span> Mentore Pro</span>
+      <h1 style="margin-top:16px">Prima di entrare, <span class="serif gold">fatti giudicare.</span></h1>
+      <p>Trenta secondi di domande oneste, un voto da 0 a 10 e gli avvisi che nessuno ti dà quando sei solo davanti al grafico. Ogni voto finisce nel tuo storico: è lì che la disciplina diventa un numero.</p>
+    </header>
+
+    <nav class="nav" aria-label="Sezioni Mentore Pro">
+      <a href="#valuta">Valuta un setup</a>
+      <a href="#storico">Storico e statistiche</a>
+      <a href="#costo-errori">Quanto ti costano gli errori</a>
+    </nav>
+
+    <!-- WIZARD -->
+    <div class="card" id="valuta">
+      <div class="progress-row">
+        <button class="back-btn" id="backBtn" hidden aria-label="Torna alla domanda precedente">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="progress-track" role="progressbar" aria-label="Avanzamento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="step-count" id="stepCount">Pronto?</div>
+      </div>
+      <div class="chips" id="contextChips" hidden></div>
+      <div id="steps"></div>
+    </div>
+
+    <!-- STORICO -->
+    <section class="block" id="storico">
+      <h2>Il tuo storico, <span class="serif gold">nero su bianco.</span></h2>
+      <p class="lead">Ogni voto viene salvato su questo dispositivo e resta qui anche chiudendo la pagina. Quando chiudi un trade, registra <strong>esito e R</strong> (multiplo del rischio: +2R significa guadagno doppio rispetto allo stop, −1R stop pieno). Le statistiche per fascia ti diranno la verità sui tuoi ingressi.</p>
+
+      <div class="stats-grid" id="bandStats"></div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="history-head">
+          <div>
+            <h3 style="font-size:1.2rem">Storico dei voti</h3>
+            <p class="hint" id="historyMeta">Nessun voto ancora.</p>
+          </div>
+          <div class="history-avg">
+            <div class="v" id="historyAvg">–</div>
+            <div class="l">Media voti</div>
+          </div>
+        </div>
+        <div id="historyBody"></div>
+        <div class="danger-row" id="historyTools" hidden>
+          <button class="small-btn plain" id="clearHistoryBtn" type="button">Cancella tutto lo storico</button>
+          <span class="note-txt" id="clearNote">Lo storico vive solo su questo dispositivo: cancellarlo è definitivo.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COSTO ERRORI -->
+    <section class="block" id="costo-errori">
+      <h2>Quanto ti costano <span style="color:var(--red)">gli errori</span>?</h2>
+      <p class="lead">Non serve una strategia peggiore per perdere soldi: bastano <strong>pochi ingressi impulsivi al mese</strong>, con la size gonfiata per “rifarsi”. Fai i conti con i tuoi numeri — è aritmetica, non una previsione.</p>
+      <div class="cost-grid">
+        <div class="card">
+          <h3>Il calcolatore degli errori evitabili</h3>
+          <p class="hint">Scenario educativo: ogni errore impulsivo chiude in stop con <strong style="color:var(--ink)">size doppia</strong> rispetto al tuo rischio normale.</p>
+          <div class="cost-control">
+            <div class="row"><label for="costCapital">Capitale del conto</label><span class="val" id="costCapitalVal">€1.000</span></div>
+            <input type="range" id="costCapital" aria-label="Capitale del conto" min="500" max="10000" step="500" value="1000">
+          </div>
+          <div class="cost-control">
+            <div class="row"><label for="costRisk">Rischio normale per trade</label><span class="val" id="costRiskVal">1%</span></div>
+            <input type="range" id="costRisk" aria-label="Rischio normale per trade" min="0.5" max="2" step="0.25" value="1">
+          </div>
+          <div class="cost-control">
+            <div class="row"><label for="costErrors">Errori impulsivi al mese</label><span class="val" id="costErrorsVal">4</span></div>
+            <input type="range" id="costErrors" aria-label="Errori impulsivi al mese" min="1" max="12" step="1" value="4">
+          </div>
+          <div class="cost-outputs">
+            <div class="cost-out"><div class="v" id="costPerError">–</div><div class="l">Per singolo errore a size doppia</div></div>
+            <div class="cost-out"><div class="v" id="costMonthly">–</div><div class="l">In un mese, se vanno tutti in stop</div></div>
+            <div class="cost-out"><div class="v" id="costYearly">–</div><div class="l">In un anno, stesso ritmo</div></div>
+          </div>
+          <p class="hint" id="costSummary"></p>
+        </div>
+        <div>
+          <div class="scenario">
+            <span class="tag">Scenario 1 · Revenge trading</span>
+            <h4>“Devo rifarmi subito”</h4>
+            <p id="scenarioRevenge">–</p>
+          </div>
+          <div class="scenario">
+            <span class="tag">Scenario 2 · Size doppia</span>
+            <h4>“Questo è sicuro, raddoppio”</h4>
+            <p id="scenarioDouble">–</p>
+          </div>
+          <div class="scenario" style="margin-bottom:0">
+            <span class="tag">Recupero drawdown</span>
+            <h4>Perdere è facile, recuperare no</h4>
+            <div class="recovery-rows">
+              <div class="recovery-row"><span>Perdi il 10% del conto</span><strong>serve +11,1% per tornare pari</strong></div>
+              <div class="recovery-row"><span>Perdi il 20% del conto</span><strong>serve +25% per tornare pari</strong></div>
+              <div class="recovery-row"><span>Perdi il 30% del conto</span><strong>serve +42,9% per tornare pari</strong></div>
+              <div class="recovery-row"><span>Perdi il 50% del conto</span><strong>serve +100% per tornare pari</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="cost-note">Esempi puramente educativi e ipotetici: presuppongono che gli errori chiudano in stop loss e non prevedono in alcun modo i tuoi risultati futuri. Il punto non è il numero esatto: è che pochi ingressi senza controllo possono costare più di un mese di trading disciplinato.</p>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Avvertenza sui rischi.</strong> Mentore Pro è uno strumento educativo di controllo del rischio e di disciplina operativa: <strong>non è consulenza finanziaria</strong>, non fornisce segnali di trading e non garantisce alcun risultato. Il voto valuta la qualità del tuo processo decisionale, non prevede l'esito del trade. Il trading su forex, indici, materie prime e criptovalute comporta un rischio elevato e può causare la <strong>perdita dell'intero capitale</strong>. Valuta con attenzione se puoi permetterti di perdere il denaro che investi e, in caso di dubbi, rivolgiti a un consulente finanziario abilitato.
+    </div>
+
+    <footer>
+      <span class="brand">XAU DOMINION</span><br>
+      Mentore Pro · Sviluppato da Alessio per la community XAU Dominion<br>
+      Disciplina prima dell'ingresso, non rimpianti dopo l'uscita.
+    </footer>
+  </div>
+</main>
+
+<div class="sticky-disclaimer"><strong>Rischio:</strong> strumento educativo, non consulenza finanziaria. Il trading può causare la perdita del capitale. Nessuna promessa di guadagno.</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $ = function(s,r){ return (r||document).querySelector(s); };
+var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+/* =====================================================================
+   CODICI CLIENTE MENTORE PRO
+   ---------------------------------------------------------------------
+   Per attivare un cliente: aggiungi una riga all'elenco qui sotto con
+   il suo codice personale e la data di scadenza (formato AAAA-MM-GG,
+   valida fino a fine giornata). Esempio:
+
+     { codice: "XAU-MARIO-4821", cliente: "Mario R.", scadenza: "2027-01-31" },
+
+   Per disattivare un cliente prima della scadenza: cancella la sua riga
+   (o sposta la scadenza a una data passata) e ripubblica la pagina.
+   Il codice prova PROVA-7GIORNI è speciale: scade 7 giorni dopo il
+   primo utilizzo su quel dispositivo.
+   ===================================================================== */
+var CODICI_CLIENTE = [
+  // { codice: "XAU-ESEMPIO-0000", cliente: "Nome cliente", scadenza: "2027-12-31" }
+];
+var CODICE_PROVA = "PROVA-7GIORNI";
+var GIORNI_PROVA = 7;
+var TELEGRAM = "https://t.me/D3mon99";
+
+/* ---------------- storage (con fallback in memoria) ---------------- */
+var mem = {};
+var store = {
+  get: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return mem[k] || null; } },
+  set: function(k,v){ try { window.localStorage.setItem(k,v); } catch(e){ mem[k] = v; } },
+  del: function(k){ try { window.localStorage.removeItem(k); } catch(e){ delete mem[k]; } }
+};
+var K_CODICE = "mentorePro.codice";
+var K_PROVA  = "mentorePro.provaScadenza";
+var K_STORICO = "mentorePro.storico.v1";
+
+/* ---------------- accesso ---------------- */
+function normalizza(c){ return String(c||"").trim().toUpperCase().replace(/\s+/g,""); }
+function fineGiornata(iso){
+  var p = iso.split("-"); return new Date(+p[0], +p[1]-1, +p[2], 23, 59, 59, 999);
+}
+function fmtData(d){
+  return d.toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit",year:"numeric"});
+}
+/* Ritorna {stato:"ok", scadenza:Date, prova:bool} | {stato:"scaduto", scadenza} | {stato:"errato"} */
+function verificaCodice(codiceGrezzo){
+  var codice = normalizza(codiceGrezzo);
+  if(!codice) return {stato:"errato"};
+  if(codice === CODICE_PROVA){
+    var salvata = store.get(K_PROVA);
+    var scadenza;
+    if(salvata && !isNaN(+salvata)) scadenza = new Date(+salvata);
+    else {
+      scadenza = new Date(Date.now() + GIORNI_PROVA*24*60*60*1000);
+      store.set(K_PROVA, String(scadenza.getTime()));
+    }
+    return scadenza.getTime() >= Date.now()
+      ? {stato:"ok", scadenza:scadenza, prova:true}
+      : {stato:"scaduto", scadenza:scadenza, prova:true};
+  }
+  for(var i=0;i<CODICI_CLIENTE.length;i++){
+    if(normalizza(CODICI_CLIENTE[i].codice) === codice){
+      var sc = fineGiornata(CODICI_CLIENTE[i].scadenza);
+      return sc.getTime() >= Date.now()
+        ? {stato:"ok", scadenza:sc, prova:false}
+        : {stato:"scaduto", scadenza:sc, prova:false};
+    }
+  }
+  return {stato:"errato"};
+}
+
+var lockView = $("#lockView"), appView = $("#appView"), lockMsg = $("#lockMsg");
+function mostraErrore(html){
+  lockMsg.innerHTML = html;
+  lockMsg.classList.add("show");
+}
+function sblocca(esito){
+  lockMsg.classList.remove("show");
+  lockView.hidden = true;
+  appView.hidden = false;
+  var giorni = Math.max(0, Math.ceil((esito.scadenza.getTime() - Date.now()) / 86400000));
+  $("#accessChip").textContent = (esito.prova ? "Prova Pro attiva" : "Accesso Pro attivo") +
+    " · scade il " + fmtData(esito.scadenza) + " (" + giorni + (giorni===1 ? " giorno" : " giorni") + ")";
+  renderStorico();
+  window.scrollTo(0,0);
+}
+function tentaAccesso(codice, daForm){
+  var esito = verificaCodice(codice);
+  if(esito.stato === "ok"){
+    store.set(K_CODICE, normalizza(codice));
+    sblocca(esito);
+    if(daForm) showToast(esito.prova
+      ? "Prova Pro attiva per 7 giorni. Buon lavoro, senza sconti."
+      : "Bentornato in Mentore Pro.");
+  } else if(esito.stato === "scaduto"){
+    store.del(K_CODICE);
+    mostraErrore("<strong>Il tuo codice è scaduto il " + fmtData(esito.scadenza) + ".</strong> " +
+      (esito.prova ? "La prova gratuita di 7 giorni è terminata. " : "") +
+      "Per rinnovare Mentore Pro e continuare a usare storico e statistiche, scrivimi in privato: ti mando il nuovo codice in pochi minuti." +
+      '<a class="cta" href="' + TELEGRAM + '" target="_blank" rel="noopener">Rinnova su Telegram · scrivi PRO</a>');
+  } else if(daForm){
+    mostraErrore("<strong>Codice non riconosciuto.</strong> Controlla di averlo copiato per intero, senza spazi. " +
+      "Se hai appena attivato Mentore Pro e il codice non funziona, scrivimi e lo sistemiamo subito." +
+      '<a class="cta" href="' + TELEGRAM + '" target="_blank" rel="noopener">Scrivimi su Telegram</a>');
+  }
+  return esito;
+}
+$("#codeForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  tentaAccesso($("#codeInput").value, true);
+});
+$("#changeCodeBtn").addEventListener("click", function(){
+  store.del(K_CODICE);
+  appView.hidden = true;
+  lockView.hidden = false;
+  lockMsg.classList.remove("show");
+  $("#codeInput").value = "";
+  window.scrollTo(0,0);
+  $("#codeInput").focus();
+});
+
+/* ---------------- toast ---------------- */
+var toast = $("#toast"), toastTimer = null;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3400);
+}
+
+/* ---------------- domande ---------------- */
+var CHECK = '<span class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>';
+var DOMANDE = {
+  inst:{titolo:"Su cosa stai per entrare?", cols:"", opzioni:[
+    {v:"XAUUSD", sym:"XAUUSD", t:"Oro", d:"Il terreno di XAU Dominion", label:"XAUUSD · Oro"},
+    {v:"EURUSD", sym:"EURUSD", t:"Euro / Dollaro", d:"La coppia più liquida", label:"EURUSD"},
+    {v:"GBPUSD", sym:"GBPUSD", t:"Sterlina / Dollaro", d:"Volatile, non perdona", label:"GBPUSD"},
+    {v:"NAS100", sym:"NAS100", t:"Nasdaq 100", d:"Indici USA, sessione NY", label:"NAS100"},
+    {v:"BTCUSD", sym:"BTCUSD", t:"Bitcoin", d:"Aperto 24/7, umore instabile", label:"BTCUSD"}
+  ]},
+  dir:{titolo:"Long o short?", hint:"La direzione che hai in testa adesso, non quella che “forse” farai.", cols:"cols2", opzioni:[
+    {v:"Long", t:"↗ Long", d:"Compro, punto al rialzo", label:"Long"},
+    {v:"Short", t:"↘ Short", d:"Vendo, punto al ribasso", label:"Short"}
+  ]},
+  session:{titolo:"In che sessione sei, sull'oro?", hint:"L'oro si muove quando Londra e New York sono attive. Fuori da quelle finestre, spread e falsi movimenti puniscono gli impazienti.", opzioni:[
+    {v:"londra-ny", s:1, t:"Londra attiva o overlap con New York", d:"Liquidità piena, movimenti più puliti e direzionali", label:"Sessione Londra / overlap NY"},
+    {v:"new-york", s:0, t:"New York, dati USA già usciti", d:"Il mercato ha assorbito le news e ha scelto una direzione", label:"Sessione New York"},
+    {v:"asia", s:-1, t:"Sessione asiatica o mercato lento", d:"Range stretto, breakout deboli, stop a rischio di rumore", label:"Sessione asiatica / mercato lento"},
+    {v:"chiusura", s:-2, t:"Vicino a chiusura o rollover", d:"Spread che si allargano e liquidità che sparisce", label:"Vicino a chiusura / rollover"}
+  ]},
+  liquidity:{titolo:"La liquidità asiatica è già stata presa?", hint:"Massimo e minimo della notte asiatica sono calamite per gli stop. La domanda è se il prezzo li ha già spazzati — o se sta per farlo contro di te.", opzioni:[
+    {v:"sweep", s:1, t:"Sì: sweep e reazione nella mia direzione", d:"Il prezzo ha preso la liquidità e ha rigettato il livello", label:"Liquidità presa, reazione a favore"},
+    {v:"range", s:-1, t:"Sono in mezzo al range asiatico", d:"Nessuna presa di liquidità: sto anticipando senza conferma", label:"In mezzo al range asiatico"},
+    {v:"contro", s:-2, t:"Liquidità evidente contro la mia posizione", d:"Stop accumulati dall'altra parte: il prezzo ha un motivo per andarci", label:"Liquidità evidente contro di me"}
+  ]},
+  trend:{titolo:"Il trend sul timeframe superiore è a tuo favore?", hint:"Guarda il timeframe sopra il tuo (se operi in M15, guarda H1/H4). La corrente ti spinge o ti rema contro?", opzioni:[
+    {v:"favore", s:2, t:"Sì, chiaramente", d:"Struttura e momentum dalla mia parte", label:"Trend a favore"},
+    {v:"laterale", s:1, t:"Laterale / incerto", d:"Range, segnali misti, nessuna direzione chiara", label:"Trend laterale"},
+    {v:"contro", s:-2, t:"No, contro trend", d:"Sto provando a prendere l'inversione", label:"Contro trend"}
+  ]},
+  level:{titolo:"Sei su un livello chiave?", hint:"Supporto/resistenza, liquidità, zona di reazione: hai un motivo preciso per entrare qui e non 50 punti fa?", opzioni:[
+    {v:"pulito", s:2, t:"Sì, livello pulito", d:"Il prezzo è arrivato dove lo aspettavo", label:"Livello pulito"},
+    {v:"nulla", s:0, t:"In mezzo al nulla", d:"Nessun livello, mi sembra solo “un buon momento”", label:"In mezzo al nulla"},
+    {v:"inseguito", s:-1, t:"Ho già inseguito il prezzo", d:"Il movimento è partito e sto saltando sul treno", label:"Prezzo inseguito"}
+  ]},
+  rr:{titolo:"Quanto puoi guadagnare rispetto a quanto rischi?", hint:"Distanza dal take profit divisa per la distanza dallo stop loss. Sii preciso: è matematica, non opinione.", cols:"cols3", opzioni:[
+    {v:"rr2", s:2, t:"1 : 2 o più", d:"Guadagno almeno il doppio del rischio", label:"R:R 1:2+"},
+    {v:"rr15", s:1, t:"Circa 1 : 1,5", d:"Discreto, ma non eccezionale", label:"R:R ~1:1,5"},
+    {v:"rr1", s:-2, t:"Meno di 1 : 1", d:"Rischio più di quanto posso guadagnare", label:"R:R sotto 1:1"}
+  ]},
+  news:{titolo:"News ad alto impatto nei prossimi 60 minuti?", hint:"CPI, tassi, NFP, discorsi delle banche centrali: quando escono, spread e slippage riscrivono il tuo piano.", cols:"cols2", opzioni:[
+    {v:"no", s:1, t:"No, calendario pulito", d:"Niente di rilevante in arrivo", label:"Nessuna news"},
+    {v:"si", s:-2, t:"Sì, news importante", d:"Dato macro o banca centrale entro un'ora", label:"News in arrivo"}
+  ]},
+  corr:{titolo:"Hai già posizioni aperte correlate?", hint:"Long oro e short dollaro, long EURUSD e GBPUSD insieme: spesso è lo stesso rischio travestito da due trade.", cols:"cols2", opzioni:[
+    {v:"no", s:1, t:"No, esposizione pulita", d:"Questo sarebbe l'unico rischio aperto", label:"Nessuna correlata"},
+    {v:"si", s:-2, t:"Sì, stessa direzione", d:"Ho già posizioni che si muovono insieme a questa", label:"Correlate aperte"}
+  ]},
+  mood:{titolo:"Ultima, la più importante: come ti senti?", hint:"Il Mentore non può leggerti nel pensiero. Ma tu sì. Rispondi come se nessuno guardasse.", opzioni:[
+    {v:"calmo", s:1, t:"Calmo, è il mio piano", d:"Setup previsto, accetto lo stop se arriva", label:"Calmo, è il piano"},
+    {v:"recupero", s:-1, t:"Devo recuperare una perdita", d:"L'ultimo trade brucia ancora", label:"Recupero perdita"},
+    {v:"fomo", s:-2, t:"FOMO, sta partendo senza di me", d:"Se non entro ora, perdo il movimento", label:"FOMO"}
+  ]}
+};
+var ETICHETTE = {inst:"Strumento",dir:"Direzione",session:"Sessione · XAU Dominion",liquidity:"Liquidità asiatica · XAU Dominion",
+  trend:"Trend",level:"Livello chiave",rr:"Rischio / Rendimento",risk:"Rischio",news:"News",corr:"Esposizione",mood:"La tua testa"};
+
+var mode = "standard";
+var answers = {};
+var riskPct = 1;
+var current = "intro";
+var lastResult = null;
+var lastEntryId = null;
+
+function getQuestions(){
+  return mode === "xau"
+    ? ["dir","session","liquidity","trend","level","rr","risk","news","corr","mood"]
+    : ["inst","dir","trend","level","rr","risk","news","corr","mood"];
+}
+function getOrder(){ return ["intro"].concat(getQuestions(), ["analyzing","result"]); }
+
+/* costruisci gli step */
+var stepsEl = $("#steps");
+var html = "";
+html += '<div class="step" data-step="intro">' +
+  '<div class="kicker">Prima di aprire la posizione</div>' +
+  '<h2>Il trade che stai per fare, lo faresti anche a mente fredda?</h2>' +
+  '<p class="hint">Trend, livello, rischio, news, correlazioni e soprattutto la tua testa. Rispondi onestamente: barare qui costa soldi veri. Scegli la modalità:</p>' +
+  '<div class="mode-grid">' +
+    '<button class="mode-card" id="startBtn" type="button"><span class="mode-badge">Tutti gli strumenti</span>' +
+    '<h3>Mentore Standard</h3><p>Oro, forex, Nasdaq, Bitcoin: 9 domande su trend, livello, rischio/rendimento, news, correlazioni e stato emotivo.</p>' +
+    '<span class="mode-go">Valuta il mio setup →</span></button>' +
+    '<button class="mode-card featured" id="xauStartBtn" type="button"><span class="mode-badge">★ Solo oro · XAUUSD</span>' +
+    '<h3>Checklist XAU Dominion</h3><p>Le 10 domande specifiche dell\'oro: sessione Londra/New York, liquidità asiatica, livello chiave e news USD, oltre a rischio e testa.</p>' +
+    '<span class="mode-go">Controlla il mio trade sull\'oro →</span></button>' +
+  '</div><p class="micro">Ogni voto viene salvato nel tuo storico Pro, con data e strumento.</p></div>';
+
+Object.keys(DOMANDE).forEach(function(key){
+  var q = DOMANDE[key];
+  html += '<div class="step" data-step="' + key + '"><div class="kicker"></div><h2>' + esc(q.titolo) + '</h2>' +
+    (q.hint ? '<p class="hint">' + esc(q.hint) + '</p>' : '') +
+    '<div class="options ' + (q.cols||"") + '" data-group="' + key + '">' +
+    q.opzioni.map(function(o){
+      return '<button class="opt" type="button" data-value="' + esc(o.v) + '"' +
+        (typeof o.s === "number" ? ' data-score="' + o.s + '"' : '') +
+        ' data-label="' + esc(o.label) + '">' +
+        (o.sym ? '<span class="sym">' + esc(o.sym) + '</span>' : '') +
+        '<div class="t">' + esc(o.t) + '</div><div class="d">' + esc(o.d) + '</div>' + CHECK + '</button>';
+    }).join("") + '</div></div>';
+});
+
+html += '<div class="step" data-step="risk"><div class="kicker"></div>' +
+  '<h2>Quanto rischi su questa operazione?</h2>' +
+  '<p class="hint">Percentuale del conto che perdi se lo stop viene colpito. Qui si decide se sopravvivi alla prossima serie di perdite.</p>' +
+  '<div class="risk-display"><div class="val" id="riskVal">1%</div><div class="lbl">del conto a rischio</div></div>' +
+  '<div class="risk-verdict" id="riskVerdict"></div>' +
+  '<input type="range" id="riskSlider" min="0.1" max="5" step="0.1" value="1" aria-label="Rischio percentuale sul conto">' +
+  '<div class="risk-presets" id="riskPresets">' +
+    [0.25,0.5,1,1.5,2,3,5].map(function(p){
+      return '<button class="preset' + (p===1 ? " selected" : "") + '" type="button" data-risk="' + p + '">' + String(p).replace(".",",") + '%</button>';
+    }).join("") +
+  '</div>' +
+  '<div class="capital-row"><label for="capitalInput">Capitale del conto (€)</label>' +
+  '<input type="number" id="capitalInput" value="1000" min="0" step="100" inputmode="decimal">' +
+  '<span class="eur-risk" id="eurRisk"></span></div>' +
+  '<button class="cta" id="riskContinue" type="button">Continua →</button></div>';
+
+html += '<div class="step" data-step="analyzing"><div class="kicker">Il Mentore sta valutando</div>' +
+  '<h2>Un secondo. Controllo tutto, senza sconti.</h2><ul class="analyze-list" id="analyzeList">' +
+  [1,2,3,4].map(function(){
+    return '<li><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="a-txt"></span></li>';
+  }).join("") + '</ul></div>';
+
+html += '<div class="step" data-step="result"><div class="result-head">' +
+  '<div class="kicker">Il verdetto del Mentore</div>' +
+  '<div class="gauge-wrap"><svg viewBox="0 0 300 190" role="img" aria-label="Voto del setup">' +
+  '<defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="0">' +
+  '<stop offset="0%" stop-color="#ff5d6c"/><stop offset="45%" stop-color="#ffc24d"/>' +
+  '<stop offset="75%" stop-color="#e8c56e"/><stop offset="100%" stop-color="#3ddc97"/></linearGradient></defs>' +
+  '<path d="M 30 165 A 120 120 0 0 1 270 165" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="20" stroke-linecap="round"/>' +
+  '<path id="gaugeArc" d="M 30 165 A 120 120 0 0 1 270 165" fill="none" stroke="url(#gaugeGrad)" stroke-width="20" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377" style="transition:stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1)"/>' +
+  '<g font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#8a8171"><text x="22" y="188">0</text><text x="142" y="30">5</text><text x="262" y="188">10</text></g></svg>' +
+  '<div class="gauge-center"><div class="gauge-score"><span id="scoreNum">0</span><small>/10</small></div>' +
+  '<div class="gauge-lbl">Voto del setup</div></div></div>' +
+  '<div class="verdict" id="verdictText"></div><p class="verdict-sub" id="verdictSub"></p>' +
+  '<div class="result-chips" id="resultChips"></div></div>' +
+  '<div class="breakdown" id="breakdown" aria-label="Dettaglio del voto"></div>' +
+  '<div class="notes" id="notes"></div>' +
+  '<div class="action-plan"><h3>◎ Cosa fare ora</h3><ol id="actionList"></ol></div>' +
+  '<p class="micro" style="margin-top:18px">Voto salvato nel tuo storico. Quando chiudi il trade, registra esito e R in <a href="#storico">Storico e statistiche</a>: è così che scopri quanto valgono davvero i tuoi voti.</p>' +
+  '<div class="result-actions">' +
+  '<button class="cta" id="downloadCardBtn" type="button">⬇ Scarica la card del voto</button>' +
+  '<button class="cta ghost" id="shareBtn" type="button">Condividi il voto</button>' +
+  '<button class="cta ghost" id="restartBtn" type="button">Valuta un altro setup</button>' +
+  '<button class="cta ghost" id="changeModeBtn" type="button">Cambia modalità</button>' +
+  '</div></div>';
+
+stepsEl.innerHTML = html;
+var steps = {};
+$$(".step", stepsEl).forEach(function(el){ steps[el.getAttribute("data-step")] = el; });
+
+/* ---------------- navigazione wizard ---------------- */
+var backBtn = $("#backBtn"), progressFill = $("#progressFill"), progressBar = $("#progressBar"),
+    stepCount = $("#stepCount"), contextChips = $("#contextChips");
+function fmtPct(v){ return v.toFixed(2).replace(/0+$/,"").replace(/\.$/,"").replace(".",",") + "%"; }
+function fmtEur(v){ return "€" + v.toLocaleString("it-IT",{minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits:2}); }
+
+function show(name){
+  current = name;
+  Object.keys(steps).forEach(function(k){ steps[k].classList.toggle("active", k === name); });
+  var qs = getQuestions();
+  qs.forEach(function(k,i){
+    var el = steps[k] ? steps[k].querySelector(".kicker") : null;
+    if(!el) return;
+    var lbl = ETICHETTE[k] || k;
+    if(mode === "xau" && k === "level") lbl = "Livello chiave · XAU Dominion";
+    if(mode === "xau" && k === "news") lbl = "News USD · XAU Dominion";
+    el.textContent = "Domanda " + (i+1) + " di " + qs.length + " · " + lbl;
+  });
+  var qi = qs.indexOf(name), pct, label;
+  if(name === "intro"){ pct = 0; label = "Pronto?"; }
+  else if(qi >= 0){ pct = Math.round(qi / qs.length * 100); label = (qi+1) + " / " + qs.length; }
+  else if(name === "analyzing"){ pct = 96; label = "Analisi…"; }
+  else { pct = 100; label = "Verdetto"; }
+  progressFill.style.width = pct + "%";
+  progressBar.setAttribute("aria-valuenow", pct);
+  stepCount.textContent = label;
+  backBtn.hidden = !(qi >= 0);
+  renderChips();
+}
+function renderChips(){
+  var chips = [];
+  if(mode === "xau") chips.push('<span class="chip">Checklist XAU Dominion</span>');
+  if(answers.inst) chips.push('<span class="chip">' + esc(answers.inst.label) + "</span>");
+  if(answers.dir) chips.push('<span class="chip ' + answers.dir.value.toLowerCase() + '">' +
+    (answers.dir.value === "Long" ? "↗ Long" : "↘ Short") + "</span>");
+  var qs = getQuestions();
+  if(qs.indexOf(current) > qs.indexOf("risk") || current === "result" || current === "analyzing")
+    chips.push('<span class="chip">Rischio ' + fmtPct(riskPct) + "</span>");
+  contextChips.innerHTML = chips.join("");
+  contextChips.hidden = chips.length === 0 || current === "intro" || current === "result";
+}
+function next(from){
+  var order = getOrder();
+  show(order[order.indexOf(from)+1]);
+}
+backBtn.addEventListener("click", function(){
+  var order = getOrder(), i = order.indexOf(current);
+  if(i > 1) show(order[i-1]); else if(i === 1) show("intro");
+});
+function startMode(m){
+  mode = m; answers = {};
+  $$(".opt.selected", stepsEl).forEach(function(b){ b.classList.remove("selected"); });
+  if(mode === "xau") answers.inst = {value:"XAUUSD", score:0, label:"XAUUSD · Oro"};
+  var texts = mode === "xau"
+    ? ["Sessione Londra/New York e liquidità asiatica","Trend, livello chiave e matematica del rischio","News USD, correlazioni, esposizione","Stato emotivo e segnali di tilt"]
+    : ["Trend e livello di ingresso","Matematica rischio / rendimento","News, correlazioni, esposizione","Stato emotivo e segnali di tilt"];
+  $$("#analyzeList .a-txt").forEach(function(el,i){ el.textContent = texts[i]; });
+  if(mode === "xau"){
+    steps.level.querySelector("h2").textContent = "Sei su un livello chiave dell'oro?";
+    steps.news.querySelector("h2").textContent = "News USD ad alto impatto nei prossimi 60 minuti?";
+  } else {
+    steps.level.querySelector("h2").textContent = "Sei su un livello chiave?";
+    steps.news.querySelector("h2").textContent = "News ad alto impatto nei prossimi 60 minuti?";
+  }
+  show(mode === "xau" ? "dir" : "inst");
+}
+$("#startBtn").addEventListener("click", function(){ startMode("standard"); });
+$("#xauStartBtn").addEventListener("click", function(){ startMode("xau"); });
+$$(".options", stepsEl).forEach(function(group){
+  var key = group.getAttribute("data-group");
+  $$(".opt", group).forEach(function(btn){
+    btn.addEventListener("click", function(){
+      $$(".opt", group).forEach(function(b){ b.classList.remove("selected"); });
+      btn.classList.add("selected");
+      answers[key] = {
+        value: btn.getAttribute("data-value"),
+        score: btn.hasAttribute("data-score") ? parseInt(btn.getAttribute("data-score"),10) : 0,
+        label: btn.getAttribute("data-label")
+      };
+      renderChips();
+      setTimeout(function(){
+        if(key === "mood") startAnalysis(); else next(key);
+      }, reduced ? 60 : 340);
+    });
+  });
+});
+
+/* ---------------- rischio ---------------- */
+var slider = $("#riskSlider"), riskVal = $("#riskVal"), riskVerdict = $("#riskVerdict"),
+    capitalInput = $("#capitalInput"), eurRisk = $("#eurRisk");
+function riskInfo(p){
+  if(p <= 0.5) return {color:"var(--green)", text:"Conservativo. Puoi sbagliare molte volte e restare in partita."};
+  if(p <= 1)   return {color:"var(--green)", text:"Sotto controllo. La soglia dei trader che durano."};
+  if(p <= 2)   return {color:"var(--amber)", text:"Attenzione: sopra l'1% ogni errore pesa il doppio."};
+  if(p <= 3)   return {color:"var(--orange)", text:"Pericoloso: una serie di 5 perdite ti toglie oltre il 14% del conto."};
+  return {color:"var(--red)", text:"Zona rossa: così si brucia un conto, non si costruisce."};
+}
+function renderRisk(){
+  var info = riskInfo(riskPct);
+  riskVal.textContent = fmtPct(riskPct);
+  riskVal.style.color = info.color;
+  riskVerdict.textContent = info.text;
+  riskVerdict.style.color = info.color;
+  var cap = parseFloat(capitalInput.value) || 0;
+  eurRisk.textContent = cap > 0 ? "= " + fmtEur(cap * riskPct / 100) + " a rischio" : "";
+  $$("#riskPresets .preset").forEach(function(b){
+    b.classList.toggle("selected", Math.abs(parseFloat(b.getAttribute("data-risk")) - riskPct) < 0.001);
+  });
+}
+slider.addEventListener("input", function(){ riskPct = parseFloat(slider.value); renderRisk(); });
+capitalInput.addEventListener("input", renderRisk);
+$$("#riskPresets .preset").forEach(function(b){
+  b.addEventListener("click", function(){ riskPct = parseFloat(b.getAttribute("data-risk")); slider.value = riskPct; renderRisk(); });
+});
+$("#riskContinue").addEventListener("click", function(){ next("risk"); });
+renderRisk();
+
+/* ---------------- punteggio ---------------- */
+function riskScore(p){ return p > 2 ? -3 : (p > 1 ? -1 : 0); }
+function compute(){
+  var notes = [], actions = [];
+  var s = mode === "xau" ? 3 : 5;
+  var a = answers;
+  if(mode === "xau" && a.session){
+    s += a.session.score;
+    if(a.session.value === "chiusura"){
+      notes.push({k:"bad", t:"Ingresso vicino a chiusura/rollover.", d:"Sull'oro gli spread si allargano e la liquidità sparisce: paghi di più per entrare in un mercato che sta chiudendo."});
+      actions.push("Aspetta la riapertura e la sessione di Londra: l'oro domani ci sarà ancora, il tuo capitale deve esserci anche lui.");
+    } else if(a.session.value === "asia"){
+      notes.push({k:"warn", t:"Sessione asiatica: oro lento e in range.", d:"Breakout deboli e stop colpiti dal rumore sono la norma in queste ore."});
+      actions.push("Se il setup è valido, aspetta Londra per la conferma direzionale, o riduci la size.");
+    } else if(a.session.value === "londra-ny"){
+      notes.push({k:"good", t:"Sessione giusta: Londra / overlap New York.", d:"Liquidità piena sull'oro: i movimenti tendono a essere più puliti e leggibili."});
+    } else {
+      notes.push({k:"warn", t:"Sessione New York, dati già usciti.", d:"Bene aver aspettato le news: ora conta che la direzione post-dato sia davvero quella del tuo piano."});
+    }
+  }
+  if(mode === "xau" && a.liquidity){
+    s += a.liquidity.score;
+    if(a.liquidity.value === "contro"){
+      notes.push({k:"bad", t:"Liquidità asiatica evidente contro di te.", d:"Gli stop accumulati dall'altra parte sono una calamita: il prezzo ha un motivo concreto per andare a prenderli."});
+      actions.push("Aspetta la presa di liquidità e la reazione del prezzo: entrare prima significa fare da liquidità agli altri.");
+    } else if(a.liquidity.value === "range"){
+      notes.push({k:"warn", t:"In mezzo al range asiatico.", d:"Nessuno sweep, nessuna conferma: stai anticipando un movimento che il mercato non ha ancora scelto."});
+    } else {
+      notes.push({k:"good", t:"Liquidità asiatica presa, reazione a favore.", d:"Lo sweep è avvenuto e il prezzo ha rigettato il livello: è il contesto che la checklist cerca."});
+    }
+  }
+  s += a.trend.score;
+  if(a.trend.value === "contro"){
+    notes.push({k:"bad", t:"Contro trend sul timeframe superiore.", d:"Le probabilità sono contro di te: stai pagando per indovinare un'inversione."});
+    actions.push("Aspetta che il timeframe superiore si allinei, o riduci drasticamente le aspettative su questo trade.");
+  } else if(a.trend.value === "laterale"){
+    notes.push({k:"warn", t:"Trend laterale o incerto.", d:"In range il prezzo rimbalza senza direzione: il timing sul livello conta doppio."});
+  } else notes.push({k:"good", t:"Trend a tuo favore.", d:"Stai nuotando con la corrente, non contro."});
+
+  s += a.level.score;
+  if(a.level.value === "inseguito"){
+    notes.push({k:"bad", t:"Stai inseguendo il prezzo.", d:"L'ingresso buono era sul livello, non a movimento partito: stop lontano, target vicino."});
+    actions.push("Non inseguire: imposta un alert sul livello e aspetta il ritracciamento.");
+  } else if(a.level.value === "nulla"){
+    notes.push({k:"warn", t:"Nessun livello chiave.", d:"Entrare “in mezzo al nulla” significa stop arbitrario e nessuna invalidazione chiara."});
+    actions.push("Definisci dove il setup viene invalidato: se non sai dirlo, non hai un setup.");
+  } else notes.push({k:"good", t:"Livello pulito.", d:"Sai dove entri, dove hai torto e dove prendi profitto."});
+
+  s += a.rr.score;
+  if(a.rr.value === "rr1"){
+    notes.push({k:"bad", t:"Rischio/rendimento sotto 1:1.", d:"Anche vincendo spesso, nel tempo perdi soldi: la matematica non perdona."});
+    actions.push("Allontana il target o avvicina lo stop a un livello sensato: sotto 1:1 non si entra.");
+  } else if(a.rr.value === "rr15"){
+    notes.push({k:"warn", t:"Rapporto circa 1:1,5.", d:"Accettabile, ma ti serve un win rate superiore al 40% solo per pareggiare."});
+  } else notes.push({k:"good", t:"Rapporto 1:2 o migliore.", d:"Puoi sbagliare più della metà delle volte e restare in profitto."});
+
+  var rs = riskScore(riskPct);
+  s += rs;
+  var cap = parseFloat(capitalInput.value) || 0;
+  var eurTxt = cap > 0 ? " (" + fmtEur(cap * riskPct / 100) + " sul tuo conto)" : "";
+  if(riskPct > 2){
+    notes.push({k:"bad", t:"Rischio " + fmtPct(riskPct) + eurTxt + ": troppo.", d:"Una normale serie di perdite ti mette fuori gioco. I professionisti restano all'1% o sotto."});
+    actions.push("Riduci la size fino a rischiare al massimo l'1%" + (cap > 0 ? " (" + fmtEur(cap/100) + ")" : "") + " su questa operazione.");
+  } else if(riskPct > 1){
+    notes.push({k:"warn", t:"Rischio " + fmtPct(riskPct) + eurTxt + ", sopra l'1%.", d:"Valuta onestamente: è davvero il setup migliore della giornata?"});
+    actions.push("Considera di dimezzare la size: stesso setup, metà ansia.");
+  } else notes.push({k:"good", t:"Rischio sotto controllo: " + fmtPct(riskPct) + eurTxt + ".", d:"Se va male, è un graffio, non una ferita."});
+
+  s += a.news.score;
+  if(a.news.value === "si"){
+    notes.push({k:"bad", t:"News ad alto impatto entro 60 minuti.", d:"Spread allargati e slippage possono far saltare stop e piano in pochi secondi."});
+    actions.push("Aspetta l'uscita del dato e la prima reazione del mercato: il setup, se è buono, ci sarà anche dopo.");
+  }
+  s += a.corr.score;
+  if(a.corr.value === "si"){
+    notes.push({k:"bad", t:"Esposizione correlata già aperta.", d:"Stai raddoppiando lo stesso rischio senza accorgertene: se il dollaro si gira, perdono tutti insieme."});
+    actions.push("Chiudi o riduci una delle posizioni correlate, oppure salta questo ingresso.");
+  }
+  s += a.mood.score;
+  if(a.mood.value === "fomo"){
+    notes.push({k:"bad", t:"FOMO dichiarata.", d:"“Sta partendo senza di me” è la frase più costosa del trading. Il mercato domani riapre."});
+    actions.push("Chiudi la piattaforma per 15 minuti. Se il setup era vero, lo ritrovi; se era FOMO, ti sei salvato.");
+  } else if(a.mood.value === "recupero"){
+    notes.push({k:"warn", t:"Modalità recupero.", d:"Le operazioni per “rifarsi” sono statisticamente le più costose: size gonfiata, stop spostato."});
+    actions.push("Se entri, size dimezzata e stop intoccabile. Oppure pausa fino a domani.");
+  } else notes.push({k:"good", t:"Testa lucida.", d:"È il tuo piano e accetti lo stop: la condizione mentale giusta per operare."});
+
+  s = Math.max(0, Math.min(10, s));
+  var verdict, sub, color;
+  if(s >= 8){ verdict = "Setup solido."; color = "var(--green)";
+    sub = "Trend, livello, matematica e testa allineati. Ora la parte difficile: rispetta piano e stop senza improvvisare."; }
+  else if(s >= 6){ verdict = "Accettabile, con riserve."; color = "var(--gold)";
+    sub = "La base c'è, ma gli avvisi qui sotto sono reali. Se entri, fallo sapendo esattamente dove sei debole."; }
+  else if(s >= 4){ verdict = "Setup debole. Meglio aspettare."; color = "var(--orange)";
+    sub = "Troppi fattori contro: questo ingresso ha bisogno di fortuna, e la fortuna non è una strategia."; }
+  else { verdict = "Non aprire. Errore annunciato."; color = "var(--red)";
+    sub = "Questo non è un setup, è un impulso con una piattaforma di trading intorno. Il miglior trade, ora, è non farlo."; }
+
+  if(actions.length === 0){
+    actions.push("Esegui il piano così com'è: ingresso, stop e target decisi adesso, non a mercato aperto.");
+    actions.push("Se lo stop viene colpito, chiudi la giornata senza cercare rivincite.");
+  } else if(s >= 6){
+    actions.push("Se decidi di entrare comunque, fallo solo dopo aver corretto almeno il primo punto qui sopra.");
+  }
+  var breakdown = [];
+  if(mode === "xau" && a.session) breakdown.push({name:"Sessione", val:a.session.score, min:-2, max:1});
+  if(mode === "xau" && a.liquidity) breakdown.push({name:"Liquidità XAU", val:a.liquidity.score, min:-2, max:1});
+  breakdown = breakdown.concat([
+    {name:"Trend", val:a.trend.score, min:-2, max:2},
+    {name:"Livello", val:a.level.score, min:-1, max:2},
+    {name:"Rischio/Rend.", val:a.rr.score, min:-2, max:2},
+    {name:"Size", val:rs, min:-3, max:0},
+    {name:"Contesto", val:a.news.score + a.corr.score, min:-4, max:2},
+    {name:"Mente", val:a.mood.score, min:-2, max:1}
+  ]);
+  return {score:s, verdict:verdict, sub:sub, color:color, notes:notes, actions:actions, breakdown:breakdown};
+}
+
+function startAnalysis(){
+  show("analyzing");
+  var items = $$("#analyzeList li");
+  items.forEach(function(li){ li.className = ""; });
+  var stepMs = reduced ? 60 : 430;
+  items.forEach(function(li,i){
+    setTimeout(function(){ li.className = "doing"; }, i*stepMs);
+    setTimeout(function(){ li.className = "done"; }, i*stepMs + stepMs*0.85);
+  });
+  setTimeout(showResult, items.length*stepMs + (reduced ? 60 : 320));
+}
+var ICONS = {
+  bad:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  warn:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v9"/><circle cx="12" cy="18.5" r="1.4" fill="currentColor" stroke="none"/></svg>',
+  good:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+};
+function showResult(){
+  var r = compute();
+  lastResult = r;
+  show("result");
+  $("#verdictText").textContent = r.verdict;
+  $("#verdictText").style.color = r.color;
+  $("#verdictSub").textContent = r.sub;
+  $("#resultChips").innerHTML =
+    (mode === "xau" ? '<span class="chip">Checklist XAU Dominion</span>' : "") +
+    '<span class="chip">' + esc(answers.inst.label) + "</span>" +
+    '<span class="chip ' + answers.dir.value.toLowerCase() + '">' + (answers.dir.value === "Long" ? "↗ Long" : "↘ Short") + "</span>" +
+    '<span class="chip">Rischio ' + fmtPct(riskPct) + "</span>" +
+    '<span class="chip">' + esc(answers.rr.label) + "</span>";
+  var arc = $("#gaugeArc"), num = $("#scoreNum");
+  arc.style.strokeDashoffset = "377"; num.textContent = "0";
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    arc.style.strokeDashoffset = String(377 * (1 - r.score/10));
+  });});
+  var t0 = null, dur = reduced ? 1 : 1300;
+  function tick(ts){
+    if(!t0) t0 = ts;
+    var p = Math.min(1, (ts - t0)/dur);
+    num.textContent = Math.round(r.score * (1 - Math.pow(1-p,3)));
+    if(p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  $("#breakdown").innerHTML = r.breakdown.map(function(b){
+    var frac = (b.val - b.min)/(b.max - b.min);
+    var col = frac >= .75 ? "var(--green)" : frac >= .5 ? "var(--gold)" : frac >= .3 ? "var(--orange)" : "var(--red)";
+    return '<div class="bd-row"><span class="name">' + esc(b.name) + '</span>' +
+      '<span class="bd-track"><span class="bd-fill" data-w="' + Math.round(frac*100) + '" style="background:' + col + ';display:block"></span></span>' +
+      '<span class="pts" style="color:' + col + '">' + (b.val > 0 ? "+" : "") + b.val + "</span></div>";
+  }).join("");
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    $$("#breakdown .bd-fill").forEach(function(f){ f.style.width = f.getAttribute("data-w") + "%"; });
+  });});
+  var order = {bad:0, warn:1, good:2};
+  $("#notes").innerHTML = r.notes.slice().sort(function(x,y){ return order[x.k]-order[y.k]; })
+    .map(function(n,i){
+      return '<div class="note ' + n.k + '" style="animation-delay:' + (i*0.09) + 's"><span class="ic">' + ICONS[n.k] +
+        "</span><div><strong>" + esc(n.t) + "</strong> <span>" + esc(n.d) + "</span></div></div>";
+    }).join("");
+  $("#actionList").innerHTML = r.actions.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("");
+
+  var entry = {
+    id: Date.now() + "-" + Math.floor(Math.random()*1e6),
+    ts: Date.now(), mode: mode, inst: answers.inst.value, dir: answers.dir.value,
+    score: r.score, verdict: r.verdict, risk: riskPct, outcome: null
+  };
+  lastEntryId = entry.id;
+  var storico = leggiStorico();
+  storico.push(entry);
+  salvaStorico(storico);
+  renderStorico();
+  showToast("Voto " + r.score + "/10 salvato nello storico.");
+}
+$("#restartBtn").addEventListener("click", function(){ startMode(mode); });
+$("#changeModeBtn").addEventListener("click", function(){ show("intro"); });
+
+/* ---------------- condivisione + card ---------------- */
+$("#shareBtn").addEventListener("click", function(){
+  if(!lastResult) return;
+  var text = "Il mio setup " + answers.inst.value + " " + answers.dir.value +
+    " ha preso " + lastResult.score + "/10 dal Mentore Pro XAU Dominion" +
+    (mode === "xau" ? " (Checklist XAU Dominion)" : "") + ": “" + lastResult.verdict +
+    "” Il tuo prossimo trade è un setup o un errore annunciato?";
+  if(navigator.share){ navigator.share({title:"Mentore Pro · XAU Dominion", text:text}).catch(function(){}); }
+  else if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ showToast("Voto copiato: incollalo dove vuoi e sfida chi vuoi."); },
+      function(){ showToast(text); });
+  } else showToast(text);
+});
+function rrPath(ctx,x,y,w,h,r){
+  ctx.beginPath(); ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+function wrapText(ctx,text,x,y,maxW,lineH){
+  var words = text.split(" "), line = "", yy = y;
+  words.forEach(function(w){
+    var test = line ? line + " " + w : w;
+    if(ctx.measureText(test).width > maxW && line){ ctx.fillText(line,x,yy); line = w; yy += lineH; }
+    else line = test;
+  });
+  if(line) ctx.fillText(line,x,yy);
+  return yy;
+}
+$("#downloadCardBtn").addEventListener("click", function(){
+  if(!lastResult) return;
+  var r = lastResult;
+  var c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+  var x = c.getContext("2d");
+  var grad = x.createLinearGradient(0,0,1080,1350);
+  grad.addColorStop(0,"#171310"); grad.addColorStop(1,"#0a0908");
+  x.fillStyle = grad; x.fillRect(0,0,1080,1350);
+  var glow = x.createRadialGradient(880,120,40,880,120,560);
+  glow.addColorStop(0,"rgba(232,197,110,.28)"); glow.addColorStop(1,"rgba(232,197,110,0)");
+  x.fillStyle = glow; x.fillRect(0,0,1080,1350);
+  x.strokeStyle = "rgba(232,197,110,.45)"; x.lineWidth = 3;
+  rrPath(x,44,44,992,1262,36); x.stroke();
+  x.textAlign = "center";
+  x.fillStyle = "#e8c56e"; x.font = "800 34px Manrope, sans-serif";
+  x.fillText(mode === "xau" ? "MENTORE PRO · CHECKLIST XAU DOMINION" : "MENTORE PRO · XAU DOMINION", 540, 140);
+  x.fillStyle = "#b8ae9a"; x.font = "700 40px Manrope, sans-serif";
+  x.fillText(answers.inst.value + "  " + (answers.dir.value === "Long" ? "↗ Long" : "↘ Short") + "  ·  Rischio " + fmtPct(riskPct), 540, 225);
+  var col = r.score >= 8 ? "#3ddc97" : r.score >= 6 ? "#e8c56e" : r.score >= 4 ? "#ff9a4d" : "#ff5d6c";
+  x.beginPath(); x.arc(540,520,215,Math.PI,2*Math.PI);
+  x.strokeStyle = "rgba(255,255,255,.1)"; x.lineWidth = 44; x.lineCap = "round"; x.stroke();
+  x.beginPath(); x.arc(540,520,215,Math.PI,Math.PI + Math.PI*(r.score/10));
+  x.strokeStyle = col; x.stroke();
+  x.fillStyle = "#f5efe3"; x.font = "800 210px Manrope, sans-serif";
+  x.fillText(String(r.score), 500, 560);
+  x.fillStyle = "#8a8171"; x.font = "800 64px Manrope, sans-serif";
+  x.fillText("/10", 650, 560);
+  x.fillStyle = "#8a8171"; x.font = "800 30px Manrope, sans-serif";
+  x.fillText("VOTO DEL SETUP", 540, 625);
+  x.fillStyle = col; x.font = "800 66px Manrope, sans-serif";
+  wrapText(x, r.verdict, 540, 740, 880, 78);
+  x.fillStyle = "#b8ae9a"; x.font = "500 36px Manrope, sans-serif";
+  wrapText(x, r.sub, 540, 880, 840, 50);
+  x.fillStyle = "#e8c56e"; x.font = "800 34px Manrope, sans-serif";
+  x.fillText("Il tuo prossimo trade è un setup o un errore annunciato?", 540, 1160);
+  x.fillStyle = "#8a8171"; x.font = "600 30px Manrope, sans-serif";
+  x.fillText("Mentore Pro · Alessio · XAU Dominion", 540, 1225);
+  x.font = "500 26px Manrope, sans-serif";
+  x.fillText("Strumento educativo. Nessuna promessa di guadagno.", 540, 1270);
+  c.toBlob(function(blob){
+    if(!blob){ showToast("Card non generata: riprova."); return; }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "mentore-pro-voto-" + r.score + "-su-10.png";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    showToast("Card scaricata. Condividila e sfida chi vuoi.");
+  }, "image/png");
+});
+
+/* ---------------- storico ---------------- */
+function leggiStorico(){
+  try {
+    var raw = store.get(K_STORICO);
+    var arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch(e){ return []; }
+}
+function salvaStorico(arr){ store.set(K_STORICO, JSON.stringify(arr)); }
+function scoreColor(sc){ return sc >= 8 ? "var(--green)" : sc >= 6 ? "var(--gold)" : sc >= 4 ? "var(--orange)" : "var(--red)"; }
+function fmtR(r){ return (r > 0 ? "+" : "") + r.toFixed(2).replace(/0+$/,"").replace(/\.$/,"").replace(".",",") + "R"; }
+var FASCE = [
+  {id:"bassa", t:"Sotto 5", desc:"Gli ingressi da evitare", color:"var(--red)", test:function(s){ return s < 5; }},
+  {id:"media", t:"Da 5 a 7", desc:"La zona grigia", color:"var(--gold)", test:function(s){ return s >= 5 && s <= 7; }},
+  {id:"alta", t:"8 e oltre", desc:"I tuoi setup migliori", color:"var(--green)", test:function(s){ return s >= 8; }}
+];
+function renderStorico(){
+  var storico = leggiStorico();
+  /* statistiche per fascia */
+  $("#bandStats").innerHTML = FASCE.map(function(f){
+    var voci = storico.filter(function(e){ return f.test(e.score); });
+    var chiusi = voci.filter(function(e){ return e.outcome; });
+    var vinti = chiusi.filter(function(e){ return e.outcome.result === "vinto"; }).length;
+    var totR = chiusi.reduce(function(t,e){ return t + e.outcome.r; }, 0);
+    var mediaR = chiusi.length ? totR / chiusi.length : null;
+    var winrate = chiusi.length ? Math.round(vinti / chiusi.length * 100) : null;
+    return '<div class="band-card"><div class="band-t" style="color:' + f.color + '">Voto ' + f.t + '</div>' +
+      '<div class="big">' + voci.length + ' <span style="font-size:1rem;color:var(--faint);font-weight:700">' + (voci.length === 1 ? "voto" : "voti") + '</span></div>' +
+      '<div class="rows"><span>' + f.desc + '</span>' +
+      (chiusi.length
+        ? '<span>Esiti registrati: <b>' + chiusi.length + '</b> · Win rate <b>' + winrate + '%</b></span>' +
+          '<span>R totale: <b style="color:' + (totR >= 0 ? "var(--green)" : "var(--red)") + '">' + fmtR(totR) + '</b> · Media per trade: <b>' + fmtR(mediaR) + '</b></span>'
+        : '<span>Nessun esito registrato in questa fascia: chiudi un trade e inserisci vinto/perso e R qui sotto.</span>') +
+      '</div></div>';
+  }).join("");
+
+  var body = $("#historyBody"), meta = $("#historyMeta"), tools = $("#historyTools");
+  if(!storico.length){
+    $("#historyAvg").textContent = "–";
+    meta.textContent = "Nessun voto ancora: il primo setup che valuti finisce qui e ci resta.";
+    body.innerHTML = '<div class="empty"><strong>Lo storico è vuoto, per ora.</strong>' +
+      'Valuta il tuo prossimo setup qui sopra: voto, data e strumento verranno salvati su questo dispositivo, pronti da confrontare con come andrà davvero.</div>';
+    tools.hidden = true;
+    return;
+  }
+  var avg = storico.reduce(function(t,e){ return t + e.score; }, 0) / storico.length;
+  $("#historyAvg").textContent = avg.toFixed(1).replace(".",",");
+  var conEsito = storico.filter(function(e){ return e.outcome; }).length;
+  meta.textContent = storico.length + (storico.length === 1 ? " voto salvato" : " voti salvati") +
+    " · " + conEsito + " con esito registrato. Dal più recente in alto.";
+  tools.hidden = false;
+
+  var ultimi = storico.slice(-14);
+  var chart = '<div class="mini-chart" aria-label="Grafico degli ultimi voti">' + ultimi.map(function(e){
+    return '<div class="h-col" title="' + esc(e.inst) + ' ' + esc(e.dir) + ' · ' + e.score + '/10">' +
+      '<span class="h-score" style="color:' + scoreColor(e.score) + '">' + e.score + '</span>' +
+      '<span class="h-track"><span class="h-fill" style="height:' + Math.max(8, e.score*10) + '%;background:' + scoreColor(e.score) + '"></span></span></div>';
+  }).join("") + '</div>';
+
+  var lista = '<div class="history-list">' + storico.slice().reverse().map(function(e){
+    var d = new Date(e.ts);
+    var quando = d.toLocaleDateString("it-IT",{day:"2-digit",month:"short",year:"numeric"}) + " · " +
+      d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
+    var outcomeHtml;
+    if(e.outcome){
+      var win = e.outcome.result === "vinto";
+      outcomeHtml = '<div class="outcome"><div class="outcome-done">' +
+        '<span class="badge ' + (win ? "win" : "lose") + '">' + (win ? "Vinto" : "Perso") + " · " + fmtR(e.outcome.r) + '</span>' +
+        '<span><button class="small-btn plain" type="button" data-edit-outcome="' + e.id + '">Modifica esito</button> ' +
+        '<button class="small-btn plain" type="button" data-del-entry="' + e.id + '">Elimina voto</button></span></div></div>';
+    } else {
+      outcomeHtml = '<div class="outcome"><div class="lbl">Come è andata? Registra l\'esito quando chiudi il trade.</div>' +
+        '<div class="outcome-form" data-outcome-form="' + e.id + '">' +
+        '<span class="seg"><button type="button" data-result="vinto">Vinto</button><button type="button" data-result="perso">Perso</button></span>' +
+        '<label class="r-input">R <input type="number" min="0" step="0.1" value="1" inputmode="decimal" aria-label="Multiplo R del trade"></label>' +
+        '<button class="small-btn" type="button" data-save-outcome="' + e.id + '">Salva esito</button>' +
+        '<button class="small-btn plain" type="button" data-del-entry="' + e.id + '">Elimina voto</button>' +
+        '</div></div>';
+    }
+    return '<div class="h-row"><div class="h-top"><div>' +
+      '<div class="h-what">' + esc(e.inst) + " " + (e.dir === "Long" ? "↗ Long" : "↘ Short") +
+      (e.mode === "xau" ? ' · <span style="color:var(--gold)">XAU Dominion</span>' : "") + '</div>' +
+      '<div class="h-when">' + quando + " · " + esc(e.verdict) + (typeof e.risk === "number" ? " · Rischio " + fmtPct(e.risk) : "") + '</div></div>' +
+      '<div class="h-sc" style="color:' + scoreColor(e.score) + '">' + e.score + '<small>/10</small></div></div>' +
+      outcomeHtml + '</div>';
+  }).join("") + '</div>';
+  body.innerHTML = chart + lista;
+}
+
+/* interazioni storico (delega) */
+var scelteEsito = {};
+$("#historyBody").addEventListener("click", function(ev){
+  var btn = ev.target.closest ? ev.target.closest("button") : null;
+  if(!btn) return;
+  if(btn.hasAttribute("data-result")){
+    var form = btn.closest("[data-outcome-form]");
+    var id = form.getAttribute("data-outcome-form");
+    scelteEsito[id] = btn.getAttribute("data-result");
+    $$("button[data-result]", form).forEach(function(b){
+      b.className = b === btn ? (scelteEsito[id] === "vinto" ? "on-win" : "on-lose") : "";
+    });
+    return;
+  }
+  if(btn.hasAttribute("data-save-outcome")){
+    var sid = btn.getAttribute("data-save-outcome");
+    var sform = btn.closest("[data-outcome-form]");
+    var result = scelteEsito[sid];
+    if(!result){ showToast("Prima scegli: trade vinto o perso?"); return; }
+    var rVal = parseFloat(sform.querySelector("input").value);
+    if(isNaN(rVal) || rVal < 0){ showToast("Inserisci il multiplo R, per esempio 1,5 oppure 1 per lo stop pieno."); return; }
+    var storico = leggiStorico();
+    storico.forEach(function(e){
+      if(e.id === sid) e.outcome = {result:result, r: result === "vinto" ? Math.abs(rVal) : -Math.abs(rVal)};
+    });
+    salvaStorico(storico);
+    delete scelteEsito[sid];
+    renderStorico();
+    showToast(result === "vinto" ? "Esito salvato. Ora le statistiche sanno la verità." : "Esito salvato. Anche le perdite registrate fanno crescere.");
+    return;
+  }
+  if(btn.hasAttribute("data-edit-outcome")){
+    var eid = btn.getAttribute("data-edit-outcome");
+    var st = leggiStorico();
+    st.forEach(function(e){ if(e.id === eid) e.outcome = null; });
+    salvaStorico(st); renderStorico();
+    return;
+  }
+  if(btn.hasAttribute("data-del-entry")){
+    if(btn.getAttribute("data-confirm") !== "1"){
+      btn.setAttribute("data-confirm","1");
+      btn.textContent = "Confermi eliminazione?";
+      setTimeout(function(){ if(btn.isConnected){ btn.removeAttribute("data-confirm"); btn.textContent = "Elimina voto"; } }, 3500);
+      return;
+    }
+    var did = btn.getAttribute("data-del-entry");
+    salvaStorico(leggiStorico().filter(function(e){ return e.id !== did; }));
+    renderStorico();
+    showToast("Voto eliminato dallo storico.");
+  }
+});
+var clearBtn = $("#clearHistoryBtn");
+clearBtn.addEventListener("click", function(){
+  if(clearBtn.getAttribute("data-confirm") !== "1"){
+    clearBtn.setAttribute("data-confirm","1");
+    clearBtn.textContent = "Sei sicuro? Tocca di nuovo per cancellare tutto";
+    setTimeout(function(){ clearBtn.removeAttribute("data-confirm"); clearBtn.textContent = "Cancella tutto lo storico"; }, 4000);
+    return;
+  }
+  salvaStorico([]);
+  clearBtn.removeAttribute("data-confirm");
+  clearBtn.textContent = "Cancella tutto lo storico";
+  renderStorico();
+  showToast("Storico cancellato. Si riparte da zero, con più disciplina.");
+});
+
+/* ---------------- costo degli errori ---------------- */
+function renderCost(){
+  var cap = parseFloat($("#costCapital").value);
+  var risk = parseFloat($("#costRisk").value);
+  var errors = parseInt($("#costErrors").value,10);
+  $("#costCapitalVal").textContent = fmtEur(cap);
+  $("#costRiskVal").textContent = fmtPct(risk);
+  $("#costErrorsVal").textContent = errors;
+  var perError = cap * (risk*2) / 100;
+  var monthly = perError * errors;
+  var yearly = monthly * 12;
+  $("#costPerError").textContent = "−" + fmtEur(perError);
+  $("#costMonthly").textContent = "−" + fmtEur(monthly);
+  $("#costYearly").textContent = "−" + fmtEur(yearly);
+  var pctYear = Math.round(yearly / cap * 100);
+  $("#costSummary").innerHTML = "Con <strong style=\"color:var(--ink)\">" + errors + " errori impulsivi al mese</strong> a size doppia, in un anno bruci circa il <strong style=\"color:var(--red)\">" + pctYear + "% del conto</strong> — prima ancora di contare i trade normali. Fermarne anche solo la metà vale più di qualsiasi nuova strategia.";
+  $("#scenarioRevenge").textContent = "Perdi " + fmtEur(cap*risk/100) + " con uno stop normale, rientri subito a size doppia per rifarti e prendi un secondo stop: −" + fmtEur(cap*risk/100 + perError) + " in un pomeriggio. Il Mentore ti chiede come ti senti proprio per fermare questo momento.";
+  $("#scenarioDouble").textContent = "“Questo setup è sicuro”: rischi il " + fmtPct(risk*2) + " invece del " + fmtPct(risk) + ". Se va in stop perdi " + fmtEur(perError) + " e per recuperare ti servono due trade vincenti normali. La sicurezza percepita non cambia le probabilità.";
+}
+["costCapital","costRisk","costErrors"].forEach(function(id){
+  $("#"+id).addEventListener("input", renderCost);
+});
+renderCost();
+
+/* ---------------- avvio ---------------- */
+show("intro");
+var codiceSalvato = store.get(K_CODICE);
+if(codiceSalvato) tentaAccesso(codiceSalvato, false);
+else renderStorico();
+})();
+</script>
+</body>
+</html>
