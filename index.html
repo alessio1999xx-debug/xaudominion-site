@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="XAU Dominion — strategia manuale sull'oro, copytrading gratuito, simulatore e mentore pre-ingresso per la community.">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='56' fill='%230a1122' stroke='%23d4af37' stroke-width='5'/%3E%3Ccircle cx='60' cy='60' r='47' fill='none' stroke='%23d4af37' stroke-opacity='.45' stroke-width='2'/%3E%3Cpath d='M28 68 L50 56 L72 44 L90 30' fill='none' stroke='%23f0d47a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M79 28 L91 29 L90 41' fill='none' stroke='%23f0d47a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='32' y='58' width='11' height='22' rx='2' fill='%23c39a2e'/%3E%3Crect x='54' y='46' width='11' height='34' rx='2' fill='%23d4af37'/%3E%3Crect x='76' y='34' width='11' height='46' rx='2' fill='%23f0d47a'/%3E%3Cpath d='M37 48v10M60 36v10M82 24v10' stroke='%23f0d47a' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M27 84h66l-4 12H31Z' fill='%23d4af37'/%3E%3C/svg%3E">
 <title>XAU Dominion — L'oro, con metodo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Marcellus&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a0805; --bg2:#100d08; --panel:#161209; --panel2:#1c160c;
@@ -410,13 +410,147 @@ svg,img,input{max-width:100%}
 @media(max-width:880px){.sim-grid,.mentor-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.split,.sala-card{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.steps,.about-grid,.foot-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ XAU Dominion identity: navy & gold depth ============ */
+:root{
+  --bg:#060a16; --bg2:#0a101f; --panel:#0d1425; --panel2:#141d33;
+  --line:rgba(212,175,55,.2); --line2:rgba(212,175,55,.42);
+  --ink:#f5edd6; --muted:#c6b891; --faint:#a08f6b;
+  --navy:#0d1628; --navy2:#16233f;
+}
+body{
+  background:
+    radial-gradient(ellipse 90% 520px at 50% -120px,rgba(212,175,55,.14),transparent 65%),
+    radial-gradient(ellipse 60% 480px at 88% 22%,rgba(38,64,120,.22),transparent 70%),
+    radial-gradient(ellipse 55% 520px at 6% 58%,rgba(38,64,120,.16),transparent 70%),
+    linear-gradient(180deg,#070b17,#05080f 40%,#070b16);
+}
+h1,h2,h3,.logo-name,.verdict-title,.pro-card h3,.sala-card h3,.system-head h3{font-family:"Cinzel","Marcellus",serif;letter-spacing:.015em}
+h2.sec-title{font-weight:500}
+.logo-name{font-weight:600;letter-spacing:.16em}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:6px}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:#070b16}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold3),#5d4a16);border-radius:6px;border:2px solid #070b16}
+
+/* logo */
+.logo-mark{width:45px;height:45px;filter:drop-shadow(0 4px 14px rgba(212,175,55,.35));transition:transform .35s ease,filter .35s ease}
+.logo:hover .logo-mark{transform:rotate(-4deg) scale(1.06);filter:drop-shadow(0 6px 20px rgba(212,175,55,.55))}
+footer .logo-mark{width:56px;height:56px}
+footer .logo-name{font-size:20px}
+.hero{padding-top:126px}
+.hero::before{background:radial-gradient(ellipse 58% 46% at 50% 30%,rgba(212,175,55,.2),rgba(38,64,120,.1) 55%,transparent 72%)}
+.hero-logo{position:relative;width:clamp(118px,20vw,158px);aspect-ratio:1;margin:0 auto 26px;display:grid;place-items:center}
+.hero-logo-mark{width:100%;height:100%;position:relative;z-index:2;filter:drop-shadow(0 18px 42px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(212,175,55,.32));animation:logoFloat 6s ease-in-out infinite}
+.hero-logo-glow{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.34),transparent 68%);filter:blur(14px);animation:glowPulse 4.5s ease-in-out infinite}
+.hero-logo-ring{position:absolute;inset:-13px;border-radius:50%;border:1px dashed rgba(212,175,55,.4);animation:ringSpin 46s linear infinite}
+.hero-logo-ring::after{content:"";position:absolute;top:-4px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px var(--gold)}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes glowPulse{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+
+/* nav */
+nav{background:rgba(6,10,22,.86);box-shadow:0 10px 34px rgba(0,0,0,.4)}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.65),transparent)}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,var(--gold3),var(--gold2));transform:scaleX(0);transform-origin:left;transition:transform .28s ease}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+/* elegant section separators */
+section:not(.hero):not(.final)::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(760px,86vw);height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.5),transparent)}
+section:not(.hero):not(.final)::after{content:"◆";position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--gold);background:var(--bg);padding:0 12px;line-height:1}
+section.alt-bg::after{background:var(--bg2)}
+.alt-bg{background:linear-gradient(180deg,rgba(20,32,58,.55),rgba(10,16,31,.75));border-block:1px solid var(--line)}
+.eyebrow::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);opacity:.55}
+
+/* refined cards & panels */
+.panel,.copy-shot,.track-figure,.system-card,.step,.sala-plan,.sala-bonus,.fee-example,details{
+  background:linear-gradient(165deg,rgba(26,38,66,.72),rgba(11,17,32,.92) 58%);
+  box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(240,212,122,.14);
+}
+.pro-card,.sala-card{background:linear-gradient(160deg,#1a2745,#0b1120 62%);box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(240,212,122,.18)}
+.step,.sala-plan,.system-card,details{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.step:hover,.sala-plan:hover{transform:translateY(-5px);border-color:var(--line2);box-shadow:0 32px 64px rgba(0,0,0,.55),0 0 0 1px rgba(212,175,55,.12),inset 0 1px 0 rgba(240,212,122,.2)}
+details:hover{border-color:var(--line2)}
+.stat,.hstat,.scen,.chart-box,.fee-example{background:rgba(5,9,19,.55)}
+.hero-stats{box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(240,212,122,.14)}
+.hstat{background:linear-gradient(170deg,rgba(24,36,63,.9),rgba(10,16,30,.94))}
+.method-box.yes{background:linear-gradient(165deg,rgba(26,38,66,.72),rgba(11,17,32,.92) 58%)}
+.copy-shot img,.track-img-wrap{box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.avatar{background:radial-gradient(circle at 50% 30%,rgba(212,175,55,.3),transparent 62%),linear-gradient(165deg,#1a2745,#0a101f);box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(240,212,122,.18)}
+.ticker{background:linear-gradient(90deg,#080d1a,#101a30,#080d1a)}
+footer{background:linear-gradient(180deg,#0a101f,#05080f)}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 50% 45%,rgba(212,175,55,.13),transparent 70%);pointer-events:none}
+.final .wrap{position:relative}
+
+/* buttons: gold shine sweep */
+.btn{position:relative;overflow:hidden}
+.btn-gold::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-22deg);transition:left .55s ease;pointer-events:none}
+.btn-gold:hover::after{left:125%}
+.btn-ghost{backdrop-filter:blur(4px)}
+.chip,.seg button,.q-opt,.scen{transition:all .22s ease}
+.q-opt{background:rgba(5,9,19,.5)}
+.q-opt:hover{box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.hero-badge{background:rgba(13,22,40,.72);box-shadow:inset 0 1px 0 rgba(240,212,122,.16)}
+.hero-method span{background:rgba(13,22,40,.66)}
+.hero-method span.no{background:rgba(248,113,113,.08)}
+
+@media(max-width:760px){
+  .hero{padding-top:112px}
+  .hero-logo{width:112px;margin-bottom:20px}
+}
+@media(max-width:560px){
+  .logo-mark{width:38px;height:38px}
+  .logo-name{font-size:14.5px;letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-logo-mark,.hero-logo-glow,.hero-logo-ring{animation:none}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="xdBadge" cx="50%" cy="34%" r="78%">
+      <stop offset="0" stop-color="#1b2a4d"/><stop offset=".55" stop-color="#0d1628"/><stop offset="1" stop-color="#05080f"/>
+    </radialGradient>
+    <linearGradient id="xdGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0b8"/><stop offset=".38" stop-color="#f0d47a"/><stop offset=".72" stop-color="#d4af37"/><stop offset="1" stop-color="#9a7b24"/>
+    </linearGradient>
+    <linearGradient id="xdGoldSoft" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#8a6d1f"/><stop offset=".55" stop-color="#d4af37"/><stop offset="1" stop-color="#f6e19a"/>
+    </linearGradient>
+    <symbol id="xd-logo" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="56.5" fill="url(#xdBadge)" stroke="url(#xdGold)" stroke-width="3"/>
+      <circle cx="60" cy="60" r="49.5" fill="none" stroke="#d4af37" stroke-opacity=".4" stroke-width="1.1"/>
+      <circle cx="60" cy="60" r="45.5" fill="none" stroke="#f0d47a" stroke-opacity=".16" stroke-width="1" stroke-dasharray="1.5 5"/>
+      <!-- rising arrow behind the candles -->
+      <path d="M26 70 L48 57 L70 45 L91 29" fill="none" stroke="#0a1122" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 70 L48 57 L70 45 L91 29" fill="none" stroke="#ffe9a8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M79.5 27.5 L92 28.5 L91 41" fill="none" stroke="#ffe9a8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- candlesticks forming the crown spikes, rising left to right -->
+      <path d="M37.5 47v11M60 35v11M82.5 23v11" stroke="#f0d47a" stroke-width="3.4" stroke-linecap="round"/>
+      <rect x="32" y="58" width="11" height="22" rx="2" fill="url(#xdGoldSoft)" stroke="#6e5514" stroke-width=".8"/>
+      <rect x="54.5" y="46" width="11" height="34" rx="2" fill="url(#xdGoldSoft)" stroke="#6e5514" stroke-width=".8"/>
+      <rect x="77" y="34" width="11" height="46" rx="2" fill="url(#xdGold)" stroke="#6e5514" stroke-width=".8"/>
+      <path d="M35 61v16M57.5 49v28M80 37v40" stroke="#fff6cf" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- crown jewels on the wick tips -->
+      <circle cx="37.5" cy="43" r="3.6" fill="#fff3c4" stroke="#d4af37" stroke-width="1.4"/>
+      <circle cx="60" cy="31" r="4" fill="#fff3c4" stroke="#d4af37" stroke-width="1.4"/>
+      <circle cx="82.5" cy="19" r="3.6" fill="#fff3c4" stroke="#d4af37" stroke-width="1.4"/>
+      <!-- crown band -->
+      <path d="M26.5 83.5h67l-4.2 12.5H30.7Z" fill="url(#xdGold)" stroke="#6e5514" stroke-width=".9" stroke-linejoin="round"/>
+      <path d="M26.5 83.5h67" stroke="#fff0b8" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M43 86.8l3.2 3.2-3.2 3.2-3.2-3.2Z" fill="#0d1628"/>
+      <path d="M60 86.3l3.7 3.7-3.7 3.7-3.7-3.7Z" fill="#0d1628"/>
+      <path d="M77 86.8l3.2 3.2-3.2 3.2-3.2-3.2Z" fill="#0d1628"/>
+    </symbol>
+  </defs>
+</svg>
 <nav>
   <div class="nav-in">
     <a class="logo" href="#top" aria-label="XAU Dominion — inizio">
-      <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 3 42 14v20L24 45 6 34V14L24 3Z" stroke="#d4af37" stroke-width="2.4"/><path d="M16 16l16 16M32 16L16 32" stroke="#f0d47a" stroke-width="3.4" stroke-linecap="round"/></svg>
+      <svg class="logo-mark" aria-hidden="true" focusable="false"><use href="#xd-logo"/></svg>
       <span class="logo-name">XAU <b>DOMINION</b></span>
     </a>
     <div class="nav-links">
@@ -435,6 +569,7 @@ svg,img,input{max-width:100%}
 <header class="hero" id="top">
   <div class="hero-grid-bg"></div>
   <div class="wrap">
+    <div class="hero-logo" aria-hidden="true"><span class="hero-logo-ring"></span><span class="hero-logo-glow"></span><svg class="hero-logo-mark" focusable="false"><use href="#xd-logo"/></svg></div>
     <span class="hero-badge"><span class="dot"></span> Strategia manuale sull'oro · XAU/USD</span>
     <h1>Quanto avresti oggi se avessi <em>copiato XAU Dominion?</em></h1>
     <p class="hero-sub">Da oltre un anno trado l'oro con una strategia manuale, senza scorciatoie: <strong>singole operazioni con stop loss e take profit, gestione dinamica a mercato</strong>. Qui trovi tutto in un unico posto: <strong>simulatore, mentore pre-ingresso, copytrading gratuito e sala segnali</strong>. Numeri in chiaro, rischi inclusi.</p>
@@ -978,7 +1113,7 @@ svg,img,input{max-width:100%}
     <div class="foot-grid">
       <div>
         <a class="logo" href="#top" aria-label="XAU Dominion — torna su">
-          <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 3 42 14v20L24 45 6 34V14L24 3Z" stroke="#d4af37" stroke-width="2.4"/><path d="M16 16l16 16M32 16L16 32" stroke="#f0d47a" stroke-width="3.4" stroke-linecap="round"/></svg>
+          <svg class="logo-mark" aria-hidden="true" focusable="false"><use href="#xd-logo"/></svg>
           <span class="logo-name">XAU <b>DOMINION</b></span>
         </a>
         <div class="foot-links">
