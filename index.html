@@ -163,6 +163,18 @@ nav{position:fixed;top:0;left:0;right:0;width:100%;max-width:100vw;z-index:60;ba
 @media(max-width:760px){.system-stats{grid-template-columns:1fr 1fr}}
 .system-note{margin-top:18px;color:var(--muted);font-size:15px;line-height:1.65}
 .system-note b{color:var(--ink)}
+.system-update{margin-top:22px;border:1px solid rgba(212,175,55,.45);background:linear-gradient(160deg,rgba(212,175,55,.1),rgba(212,175,55,.03) 60%);border-radius:16px;padding:22px}
+.system-update-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.system-update-head h4{margin:0;font-family:"Marcellus",serif;font-weight:400;font-size:21px;color:var(--gold2)}
+.system-update-tag{border-radius:999px;padding:5px 12px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;background:rgba(56,189,248,.09);color:#7dd3fc;border:1px solid rgba(56,189,248,.4)}
+.system-update>p{margin-top:10px;color:var(--muted);font-size:15px;line-height:1.65;max-width:780px}
+.system-update>p b{color:var(--ink)}
+.system-update-points{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.system-update-points{grid-template-columns:minmax(0,1fr)}}
+.system-update-points li{border:1px solid rgba(212,175,55,.22);background:rgba(0,0,0,.18);border-radius:12px;padding:14px 16px;color:var(--muted);font-size:14.5px;line-height:1.6}
+.system-update-points b{display:block;color:var(--ink);margin-bottom:3px}
+.system-update-buyer{margin-top:16px;padding-top:16px;border-top:1px solid rgba(212,175,55,.22);color:var(--ink);font-size:15px;line-height:1.65}
+.system-update-buyer b{color:var(--gold2)}
 .system-foot{margin-top:20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .system-foot .risk{font-size:13px;color:var(--faint);line-height:1.55;flex:1;min-width:230px}
 .system-avail{margin-top:24px;border:1px solid rgba(251,191,36,.34);background:rgba(251,191,36,.05);border-radius:16px;padding:22px}
@@ -843,7 +855,7 @@ body.menu-open{overflow:hidden}
         <div>
           <div class="system-badges">
             <span class="sys-badge real">Conto reale</span>
-            <span class="sys-badge paused">In pausa · In aggiornamento</span>
+            <span class="sys-badge paused">In pausa · v12.2 in test demo</span>
           </div>
           <h3>Xauusd HedgeMaster Pro 4.0</h3>
           <p>Sistema automatico sull'oro sviluppato da Alessio, operato su conto reale da novembre 2025 a giugno 2026 e verificabile pubblicamente su Myfxbook.</p>
@@ -858,6 +870,19 @@ body.menu-open{overflow:hidden}
       </div>
 
       <p class="system-note"><b>Perché è fermo:</b> con la volatilità recente dell'oro il sistema faceva fatica, quindi è stato fermato per gestione del rischio invece di lasciarlo operare in condizioni sfavorevoli. È in aggiornamento e non è attualmente attivo.</p>
+
+      <div class="system-update">
+        <div class="system-update-head">
+          <h4>Aggiornamento HedgeMaster v12.2</h4>
+          <span class="system-update-tag">In fase di test in demo</span>
+        </div>
+        <p>La nuova versione è <b>in fase di test su conto demo</b>, con una gestione del rischio rivista per il mercato dell'oro di oggi. <b>Verrà rilasciata solo se il test la valida</b>: finché la prova in demo non conferma, non viene messa in vendita come aggiornamento e <b>non c'è nessuna promessa di guadagno</b>.</p>
+        <ul class="system-update-points">
+          <li><b>Stop loss ATR obbligatorio</b>Ogni operazione nasce con uno stop loss calcolato sulla volatilità reale dell'oro (ATR): niente posizioni aperte senza protezione definita in partenza.</li>
+          <li><b>Riconoscimento del regime di mercato</b>Il sistema distingue trend, range e alta volatilità e adatta il comportamento: in trend forte evita di andare contro il movimento, in alta volatilità riduce l'esposizione.</li>
+        </ul>
+        <p class="system-update-buyer"><b>Chi prende ora la versione attuale riceverà l'aggiornamento v12.2 quando sarà validato dal test in demo</b>, senza doverlo riacquistare.</p>
+      </div>
 
       <div class="system-foot">
         <a class="btn btn-ghost btn-sm" href="https://www.myfxbook.com/members/xAlessio99/xauusd-hedgemaster-pro-40/11828988" target="_blank" rel="noopener">Verifica su Myfxbook ↗</a>
