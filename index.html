@@ -727,6 +727,51 @@ body.menu-open{overflow:hidden}
  .final{padding:34px 0}
  footer{padding:28px 0 24px}
 }
+
+/* mobile-compact-v3: scroll drasticamente ridotto solo <=920px, desktop invariato */
+@media(max-width:920px){
+ section{padding:18px 0}
+ .wrap{padding:0 14px}
+ .hero{padding:78px 0 16px}
+ .hero-logo{display:none!important}
+ .hero-badge{font-size:10px;letter-spacing:.12em;padding:5px 10px}
+ .hero h1{font-size:36px;line-height:1.05;margin:12px auto 10px;max-width:340px}
+ .hero-sub{font-size:14.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:340px}
+ .hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+ .hero-ctas .btn{padding:11px 10px;font-size:13.5px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+ .hero-ctas .btn:first-child{grid-column:1/-1;font-size:14.5px;padding:13px 14px}
+ .hero-note{font-size:11.5px;margin-top:8px;line-height:1.4}
+ .eyebrow{font-size:10.5px;margin-bottom:4px}
+ .sec-title{font-size:24px;line-height:1.15;margin-bottom:6px}
+ .sec-sub{font-size:14px;line-height:1.5}
+ .panel,.system-card,.affiliate-card,.strategy-brief,.method-box,.step,.sala-plan,.sala-bonus,.fee-example{padding:14px;margin-top:12px;border-radius:14px}
+ .panel p,.system-card p,.affiliate-card p,.strategy-brief p,.method-box li,.step p,.sala-plan p{font-size:14px;line-height:1.5}
+ .btn{padding:11px 14px;font-size:14px}
+ .mobile-fold>summary{min-height:56px;padding:13px 14px;margin:0 14px;font-size:16px;border-radius:14px}
+ .mobile-fold[open]>summary{margin-bottom:12px}
+ #come-opera,#sistemi,#chi-sono,#faq,#affiliazione{padding:10px 0}
+ .track-figure,.copy-shot{margin-top:14px;padding:10px;border-radius:14px}
+ .track-figure img,.copy-shot img{max-height:240px;width:100%;object-fit:cover}
+ .track-caption,.copy-shot figcaption{padding:10px;font-size:13.5px;margin-top:8px}
+ #track-record .perf-copy{margin-top:14px;padding:14px;border-radius:14px}
+ #conto-copy-reale video{max-width:min(56vw,220px)!important}
+ .stat-grid,.track-stats,.system-stats{gap:8px}
+ .stat{padding:12px}
+ .ctl-block{margin-top:14px}
+ .chip{padding:8px 10px;font-size:13px}
+ .sala-plans{gap:10px;margin-top:12px}
+ .sala-plan .plan-price{font-size:38px;margin-top:8px}
+ .sala-plan .plan-cta-wrap{margin-top:14px}
+ .steps{gap:10px;margin-top:14px}
+ .faq{margin-top:14px;gap:7px}
+ .faq summary{padding:12px 13px;min-height:46px;font-size:14.5px}
+ .dicembre-banner{margin:14px 0;padding:12px}
+ .final{padding:28px 0}
+ .final h2{font-size:26px;line-height:1.15}
+ .final p{font-size:14.5px;line-height:1.5}
+ footer{padding:22px 0 20px}
+ .disclaimer{padding:12px;font-size:12.5px;line-height:1.5}
+}
 </style>
 </head>
 <body>
@@ -835,6 +880,7 @@ body.menu-open{overflow:hidden}
 
 <!-- ============ COME OPERA ============ -->
 <section id="come-opera">
+  <details class="mobile-fold" data-mobile-fold="come-opera"><summary><span>Come opera<small>Metodo, livelli chiave e gestione del rischio</small></span><span class="mobile-fold-action" aria-hidden="true"></span></summary>
   <div class="wrap">
     <div class="reveal">
       <p class="eyebrow">Metodo operativo</p>
@@ -903,6 +949,7 @@ body.menu-open{overflow:hidden}
       <p class="strategy-risk"><b>Nessun setup è certo:</b> analisi, livelli, sweep e retest servono a selezionare gli ingressi e definire il rischio in partenza, non a eliminarlo. Ogni operazione può chiudere in perdita e <b>il rischio sul capitale è sempre presente</b>.</p>
     </div>
   </div>
+  </details>
 </section>
 
 <!-- ============ TRACK RECORD ============ -->
@@ -1495,6 +1542,7 @@ body.menu-open{overflow:hidden}
 
 <!-- ============ FAQ ============ -->
 <section id="faq" class="alt-bg">
+  <details class="mobile-fold" data-mobile-fold="faq"><summary><span>FAQ<small>Le domande più frequenti, risposte oneste</small></span><span class="mobile-fold-action" aria-hidden="true"></span></summary>
   <div class="wrap">
     <div class="reveal" style="text-align:center">
       <p class="eyebrow" style="justify-content:center">Domande frequenti</p>
@@ -1527,6 +1575,7 @@ body.menu-open{overflow:hidden}
       </details>
     </div>
   </div>
+  </details>
 </section>
 
 <!-- ============ FINAL CTA ============ -->
