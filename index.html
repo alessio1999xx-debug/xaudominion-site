@@ -647,7 +647,53 @@ body.menu-open{overflow:hidden}
 .plan-price s{font-size:.55em;color:var(--muted);margin-right:8px}
 .sticky-cta{display:none}
 @media(max-width:920px){body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}.sticky-cta{display:flex;position:fixed;top:auto;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:64px;max-height:64px;align-items:stretch;z-index:90;gap:10px;padding:8px;border:1px solid var(--line2);border-radius:16px;background:rgba(16,13,8,.94);backdrop-filter:blur(10px);box-shadow:0 12px 34px rgba(0,0,0,.45)}.sticky-cta a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:0;text-align:center;text-decoration:none;font-weight:800;line-height:1.2;border-radius:11px;padding:0 8px}.sticky-cta .a{background:var(--gold);color:#171204}.sticky-cta .b{border:1px solid var(--line2);color:var(--gold2)}}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* mobile-compact-v1: solo <=920px, desktop invariato */
+@media(max-width:920px){
+ section{padding:38px 0}
+ .wrap{padding:0 16px}
+ .hero{padding:96px 0 34px}
+ .hero-logo{width:76px;margin-bottom:14px}
+ .hero h1{font-size:clamp(32px,9vw,44px);margin:16px auto 12px}
+ .hero-sub{font-size:16px}
+ .hero-ctas{margin-top:22px;gap:10px}
+ .hero-method{margin-top:16px}
+ .hero-stats{margin-top:28px}
+ .hstat{padding:14px}
+ .sec-title{margin-bottom:8px}
+ .panel{padding:20px 16px;margin-top:24px;border-radius:18px}
+ .system-card{padding:18px 16px;margin-top:20px;border-radius:16px}
+ .system-stats{gap:8px;margin-top:14px}
+ .system-note,.system-update>p,.system-avail>p{font-size:14.5px;line-height:1.55}
+ .system-update,.system-avail{padding:16px;margin-top:16px}
+ .system-update-points{gap:8px}
+ .system-update-points li{padding:11px 12px}
+ .system-warnings{gap:7px}
+ .quantum-shot{width:min(72%,260px)}
+ .quantum-points{gap:9px}
+ .quantum-legend{margin-top:14px;padding:12px 14px}
+ .legend-row{padding:3px 0}
+ .track-figure,.copy-shot{margin-top:24px;padding:12px;border-radius:18px}
+ .track-caption,.copy-shot figcaption{padding:13px 14px;font-size:14.5px;margin-top:12px}
+ .strategy-brief{padding:18px 16px}
+ .strategy-steps{gap:14px;margin-top:18px}
+ .faq{margin-top:22px;gap:8px}
+ .faq summary{padding:14px 16px;min-height:50px;font-size:15px}
+ .faq details .a{padding:0 16px 16px;font-size:14.5px}
+ .affiliate{padding:4px 0 44px}
+ .affiliate-card{padding:20px 16px;gap:18px;border-radius:18px}
+ .affiliate-rate{padding-bottom:16px}
+ .affiliate-rate .pct{font-size:52px}
+ .affiliate-examples{margin-top:12px}
+ .affiliate-body>p{font-size:15px}
+ .affiliate-note{padding:12px 14px}
+ .final{padding:48px 0}
+ footer{padding:36px 0 28px}
+ .disclaimer{padding:16px}
+ #conto-copy-reale video{max-width:min(62vw,260px)!important}
+ img{height:auto}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1915,5 +1961,8 @@ renderQuestion();
   if(banner)banner.classList.toggle('show',sale);if(cd&&sale)cd.textContent=fmt(deadline-now);return sale}
  if(apply()){var t=setInterval(function(){if(!apply())clearInterval(t)},1000)}
 })();
+</script><script>
+// mobile-compact-v1: FAQ a fisarmonica, una aperta alla volta su mobile (details/summary nativi, accessibili da tastiera)
+(function(){if(!window.matchMedia('(max-width:920px)').matches)return;document.querySelectorAll('.faq details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open){document.querySelectorAll('.faq details[open]').forEach(function(o){if(o!==d)o.open=false})}})})})();
 </script></body>
 </html>
