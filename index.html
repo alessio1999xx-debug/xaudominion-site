@@ -693,6 +693,40 @@ body.menu-open{overflow:hidden}
  #conto-copy-reale video{max-width:min(62vw,260px)!important}
  img{height:auto}
 }
+
+/* mobile-compact-v2: snellimento evidente solo <=920px, desktop invariato */
+.mobile-fold>summary{display:none}
+@media(max-width:920px){
+ section{padding:26px 0}
+ .wrap{padding:0 14px}
+ .hero{padding:82px 0 20px}
+ .hero-logo{width:48px;margin:0 auto 8px}
+ .hero-badge{font-size:11px;padding:6px 10px}
+ .hero h1{font-size:clamp(28px,8.2vw,36px);line-height:1.08;margin:12px auto 10px}
+ .hero-sub{font-size:14.5px;line-height:1.5}
+ .hero-ctas{margin-top:16px;gap:8px}
+ .hero-ctas .btn{padding:12px 16px;font-size:14.5px}
+ .hero-note{font-size:12px;margin-top:10px}
+ .hero-method,.hero-stats,.ticker{display:none!important}
+ .eyebrow{font-size:11px;margin-bottom:6px}
+ .sec-title{font-size:clamp(24px,6.8vw,30px);line-height:1.15;margin-bottom:6px}
+ .sec-sub{font-size:14.5px;line-height:1.55}
+ .panel,.system-card,.affiliate-card,.strategy-brief,.method-box{padding:16px 14px;margin-top:16px;border-radius:16px}
+ .panel p,.system-card p,.affiliate-card p,.strategy-brief p,.method-box li{font-size:14.5px;line-height:1.55}
+ .mobile-fold{margin:0}
+ .mobile-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none;cursor:pointer;margin:0 14px;padding:18px 16px;min-height:64px;border:1px solid var(--line2);border-radius:16px;background:linear-gradient(135deg,rgba(212,175,55,.16),rgba(212,175,55,.04));color:var(--ink);font-weight:800;font-size:17px;line-height:1.25}
+ .mobile-fold>summary::-webkit-details-marker{display:none}
+ .mobile-fold>summary small{display:block;margin-top:3px;color:var(--muted);font-size:13px;font-weight:600}
+ .mobile-fold-action{flex:none;color:var(--gold2);font-size:13px;font-weight:800;border:1px solid var(--line2);border-radius:999px;padding:8px 11px;white-space:nowrap}
+ .mobile-fold[open]>summary{margin-bottom:18px}
+ .mobile-fold[open] .mobile-fold-action::after{content:"Chiudi"}
+ .mobile-fold:not([open]) .mobile-fold-action::after{content:"Apri"}
+ #sistemi,#chi-sono,#affiliazione{padding:14px 0}
+ #sistemi .wrap,#chi-sono .wrap,#affiliazione .wrap{padding-top:2px}
+ .faq summary{padding:13px 14px;min-height:48px}
+ .final{padding:34px 0}
+ footer{padding:28px 0 24px}
+}
 </style>
 </head>
 <body>
@@ -991,6 +1025,7 @@ body.menu-open{overflow:hidden}
 
 <!-- ============ SISTEMI SVILUPPATI ============ -->
 <section id="sistemi" style="padding-top:0">
+  <details class="mobile-fold" data-mobile-fold="sistemi"><summary><span>Sistemi sviluppati<small>HedgeMaster e Quantum Confluence</small></span><span class="mobile-fold-action" aria-hidden="true"></span></summary>
   <div class="wrap">
     <div class="reveal">
       <p class="eyebrow">Sistemi sviluppati</p>
@@ -1099,6 +1134,8 @@ body.menu-open{overflow:hidden}
       <p class="quantum-note"><b>Strumento di lavoro, non una promessa:</b> Quantum Confluence individua i livelli, ma la decisione resta manuale e nessun livello garantisce l'esito di un'operazione. Il rischio di perdita è sempre presente.</p>
     </article>
   </div>
+
+  </details>
 </section>
 
 <!-- ============ SIMULATORE ============ -->
@@ -1427,6 +1464,7 @@ body.menu-open{overflow:hidden}
 
 <!-- ============ CHI SONO ============ -->
 <section id="chi-sono">
+  <details class="mobile-fold" data-mobile-fold="chi-sono"><summary><span>Chi sono<small>Alessio, trader e programmatore da 6 anni</small></span><span class="mobile-fold-action" aria-hidden="true"></span></summary>
   <div class="wrap">
     <div class="reveal">
       <p class="eyebrow">Chi sono</p>
@@ -1451,6 +1489,8 @@ body.menu-open{overflow:hidden}
       </div>
     </div>
   </div>
+
+  </details>
 </section>
 
 <!-- ============ FAQ ============ -->
@@ -1505,6 +1545,7 @@ body.menu-open{overflow:hidden}
 
 <!-- ============ AFFILIAZIONE ============ -->
 <section class="affiliate" id="affiliazione">
+  <details class="mobile-fold" data-mobile-fold="affiliazione"><summary><span>Affiliazione<small>40% di commissione su sala idee e HedgeMaster</small></span><span class="mobile-fold-action" aria-hidden="true"></span></summary>
   <div class="wrap">
     <div class="affiliate-card reveal">
       <div class="affiliate-rate">
@@ -1531,6 +1572,8 @@ body.menu-open{overflow:hidden}
       </div>
     </div>
   </div>
+
+  </details>
 </section>
 
 <footer>
@@ -1964,5 +2007,39 @@ renderQuestion();
 </script><script>
 // mobile-compact-v1: FAQ a fisarmonica, una aperta alla volta su mobile (details/summary nativi, accessibili da tastiera)
 (function(){if(!window.matchMedia('(max-width:920px)').matches)return;document.querySelectorAll('.faq details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open){document.querySelectorAll('.faq details[open]').forEach(function(o){if(o!==d)o.open=false})}})})})();
+</script><script>
+// mobile-compact-v2: sezioni secondarie chiuse su mobile, aperte su desktop; ancora/menu le aprono
+(function(){
+ var mq=window.matchMedia('(max-width:920px)');
+ var folds=[].slice.call(document.querySelectorAll('[data-mobile-fold]'));
+ var wasMobile=null;
+ function openForHash(){
+   if(!location.hash)return;
+   var id=location.hash.slice(1);
+   folds.forEach(function(d){if(d.getAttribute('data-mobile-fold')===id)d.open=true});
+ }
+ function sync(){
+   var mobile=mq.matches;
+   if(mobile===wasMobile){openForHash();return}
+   wasMobile=mobile;
+   folds.forEach(function(d){d.open=!mobile});
+   openForHash();
+ }
+ folds.forEach(function(d){
+   d.addEventListener('toggle',function(){
+     var a=d.querySelector('.mobile-fold-action');
+     if(a)a.setAttribute('aria-label',d.open?'Chiudi sezione':'Apri sezione');
+   });
+ });
+ document.querySelectorAll('a[href^="#"]').forEach(function(a){
+   a.addEventListener('click',function(){
+     var id=a.getAttribute('href').slice(1);
+     folds.forEach(function(d){if(d.getAttribute('data-mobile-fold')===id)d.open=true});
+   });
+ });
+ if(mq.addEventListener)mq.addEventListener('change',sync);else if(mq.addListener)mq.addListener(sync);
+ window.addEventListener('hashchange',openForHash);
+ sync();
+})();
 </script></body>
 </html>
