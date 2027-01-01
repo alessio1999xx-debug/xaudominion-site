@@ -1016,6 +1016,11 @@ body.menu-open{overflow:hidden}
         <div class="stat"><div class="v green" id="perf-winrate">—</div><div class="l">Win rate totale</div></div>
         <div class="stat"><div class="v" id="perf-dd">—</div><div class="l">Drawdown massimo su operazioni chiuse</div></div>
       </div>
+      <div class="perf-monthly" aria-label="Curva performance cumulativa">
+        <h4>Curva performance</h4>
+        <p>Crescita cumulativa del copy reale, operazione chiusa dopo operazione, prelievi inclusi.</p>
+        <svg id="perf-curve" viewBox="0 0 640 240" width="100%" role="img" aria-label="Grafico curva performance cumulativa in percentuale" style="display:block;width:100%;height:auto"></svg>
+      </div>
       <div class="perf-monthly" aria-label="Performance mensile">
         <h4>Performance mensile</h4>
         <p>Storico mese per mese del copy reale, in stile Myfxbook: performance totale, prelievi inclusi.</p>
@@ -1052,6 +1057,28 @@ body.menu-open{overflow:hidden}
               var trades=(typeof m.trades_closed==="number"?m.trades_closed:"—")+(typeof m.wins==="number"&&typeof m.losses==="number"?" ("+m.wins+"V / "+m.losses+"P)":"");
               return "<tr><td>"+label+"</td><td class=\""+cls(m.account_pct)+"\">"+fmt(m.account_pct,2)+"%</td><td>"+trades+"</td><td>"+fmt(m.win_rate_pct,1).replace("+","")+"%</td><td>"+(typeof m.max_dd_closed_pct==="number"?m.max_dd_closed_pct.toFixed(2).replace(".",",")+"%":"—")+"</td></tr>";
             }).join(""):"<tr><td colspan=\"5\">Nessun mese chiuso disponibile</td></tr>";
+          }
+          var svg=document.getElementById("perf-curve");
+          if(svg&&Array.isArray(d.equity_curve)&&d.equity_curve.length>1){
+            var pts=d.equity_curve, vals=pts.map(function(p){return p.pct;});
+            var min=Math.min.apply(null,vals.concat([0])), max=Math.max.apply(null,vals.concat([0]));
+            var pad=(max-min)*0.15||0.2; min-=pad; max+=pad;
+            var W=640,H=240,L=52,R=16,T=16,B=34;
+            function X(i){return L+(W-L-R)*i/(pts.length-1);}
+            function Y(v){return T+(H-T-B)*(1-(v-min)/(max-min));}
+            var line=pts.map(function(p,i){return (i?"L":"M")+X(i).toFixed(1)+" "+Y(p.pct).toFixed(1);}).join(" ");
+            var area=line+" L"+X(pts.length-1).toFixed(1)+" "+Y(min).toFixed(1)+" L"+X(0).toFixed(1)+" "+Y(min).toFixed(1)+" Z";
+            var s='<path d="'+area+'" fill="rgba(212,175,55,.14)"/>';
+            s+='<line x1="'+L+'" y1="'+Y(0).toFixed(1)+'" x2="'+(W-R)+'" y2="'+Y(0).toFixed(1)+'" stroke="rgba(255,255,255,.25)" stroke-dasharray="4 4"/>';
+            s+='<path d="'+line+'" fill="none" stroke="#d4af37" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+            pts.forEach(function(p,i){s+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p.pct).toFixed(1)+'" r="4" fill="#0b1220" stroke="#d4af37" stroke-width="2"><title>'+p.label+': '+fmt(p.pct,2)+'%</title></circle>';});
+            s+='<text x="6" y="'+(Y(max-pad)+4).toFixed(1)+'" fill="#9aa4b2" font-size="12">'+fmt(max-pad,2)+'%</text>';
+            s+='<text x="6" y="'+(Y(0)+4).toFixed(1)+'" fill="#9aa4b2" font-size="12">0%</text>';
+            s+='<text x="'+L+'" y="'+(H-10)+'" fill="#9aa4b2" font-size="12">'+pts[0].label+'</text>';
+            s+='<text x="'+(W-R-44)+'" y="'+(H-10)+'" fill="#9aa4b2" font-size="12">'+pts[pts.length-1].label+'</text>';
+            var last=pts[pts.length-1];
+            s+='<text x="'+(X(pts.length-1)-58).toFixed(1)+'" y="'+(Y(last.pct)-12).toFixed(1)+'" fill="#d4af37" font-size="15" font-weight="700">'+fmt(last.pct,2)+'%</text>';
+            svg.innerHTML=s;
           }
           var dt=new Date(d.updated_at);
           set("perf-updated","Ultimo aggiornamento: "+(isNaN(dt)? d.updated_at :
