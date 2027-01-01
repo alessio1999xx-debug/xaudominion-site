@@ -991,6 +991,16 @@ body.menu-open{overflow:hidden}
         .perf-copy .perf-foot{margin-top:16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:13px;line-height:1.6}
         .perf-copy .perf-risk{margin-top:13px;font-size:13.5px;color:var(--muted);line-height:1.6;border-top:1px dashed rgba(212,175,55,.28);padding-top:14px}
         .perf-copy .perf-risk b{color:var(--ink)}
+        .perf-copy .perf-monthly{margin-top:22px}
+        .perf-copy .perf-monthly h4{font-family:"Marcellus",serif;font-weight:400;font-size:20px;color:var(--ink);margin:0 0 6px}
+        .perf-copy .perf-monthly p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 12px}
+        .perf-copy .perf-table-wrap{overflow-x:auto;border:1px solid var(--line2);border-radius:16px}
+        .perf-copy table.perf-table{width:100%;border-collapse:collapse;min-width:620px;font-size:14px}
+        .perf-copy .perf-table th,.perf-copy .perf-table td{padding:12px 14px;text-align:right;border-bottom:1px solid rgba(212,175,55,.16);white-space:nowrap}
+        .perf-copy .perf-table th{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);background:rgba(212,175,55,.06)}
+        .perf-copy .perf-table th:first-child,.perf-copy .perf-table td:first-child{text-align:left;color:var(--ink);font-weight:600}
+        .perf-copy .perf-table tbody tr:last-child td{border-bottom:0}
+        .perf-copy .pos{color:var(--green);font-weight:700}.perf-copy .neg{color:#f87171;font-weight:700}
       </style>
       <div class="perf-head">
         <div>
@@ -1005,6 +1015,14 @@ body.menu-open{overflow:hidden}
         <div class="stat"><div class="v green" id="perf-system">—</div><div class="l">Performance sistema</div></div>
         <div class="stat"><div class="v" id="perf-trades">—</div><div class="l" id="perf-trades-label">Operazioni chiuse</div></div>
         <div class="stat"><div class="v" id="perf-dd">—</div><div class="l">Drawdown massimo su operazioni chiuse</div></div>
+      </div>
+      <div class="perf-monthly" aria-label="Performance mensile">
+        <h4>Performance mensile</h4>
+        <p>Storico mese per mese del copy reale, in stile Myfxbook: solo percentuali e R, prelievi inclusi nella performance del conto.</p>
+        <div class="perf-table-wrap"><table class="perf-table">
+          <thead><tr><th>Mese</th><th>Conto</th><th>Sistema</th><th>R sistema</th><th>Operazioni</th><th>Win rate</th></tr></thead>
+          <tbody id="perf-monthly-body"><tr><td colspan="6">Caricamento…</td></tr></tbody>
+        </table></div>
       </div>
       <div class="perf-foot">
         <span id="perf-open">Posizioni aperte: —</span>
@@ -1025,6 +1043,16 @@ body.menu-open{overflow:hidden}
           set("perf-trades-label","Operazioni chiuse · "+d.wins+" vinte, "+d.losses+" perse · win rate "+fmt(d.win_rate_pct,0).replace("+","")+"%");
           set("perf-dd", (typeof d.max_dd_closed_pct==="number"? d.max_dd_closed_pct.toFixed(2).replace(".",",")+"%" : "—"));
           set("perf-open","Posizioni aperte: "+d.open_positions);
+          var mb=document.getElementById("perf-monthly-body");
+          if(mb){
+            var rows=Array.isArray(d.monthly)?d.monthly:[];
+            mb.innerHTML=rows.length?rows.map(function(m){
+              function cls(n){return typeof n==="number"?(n<0?"neg":"pos"):"";}
+              var label=m.label||m.month||"—";
+              var trades=(typeof m.trades_closed==="number"?m.trades_closed:"—")+(typeof m.wins==="number"&&typeof m.losses==="number"?" ("+m.wins+"V / "+m.losses+"P)":"");
+              return "<tr><td>"+label+"</td><td class=\""+cls(m.account_pct)+"\">"+fmt(m.account_pct,2)+"%</td><td class=\""+cls(m.system_pct)+"\">"+fmt(m.system_pct,2)+"%</td><td class=\""+cls(m.system_r)+"\">"+fmt(m.system_r,2)+"R</td><td>"+trades+"</td><td>"+fmt(m.win_rate_pct,0).replace("+","")+"%</td></tr>";
+            }).join(""):"<tr><td colspan=\"6\">Nessun mese chiuso disponibile</td></tr>";
+          }
           var dt=new Date(d.updated_at);
           set("perf-updated","Ultimo aggiornamento: "+(isNaN(dt)? d.updated_at :
             dt.toLocaleString("it-IT",{timeZone:"Europe/Rome",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})));
