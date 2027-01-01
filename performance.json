@@ -6,7 +6,7 @@
   "win_rate_pct": 55.6,
   "max_dd_closed_pct": 0.48,
   "open_positions": 0,
-  "updated_at": "2027-01-01T15:38:36+01:00",
+  "updated_at": "2027-01-01T16:10:00+01:00",
   "note": "Campione piccolo: 9 operazioni chiuse non dimostrano redditività futura. Puoi perdere parte o tutto il capitale.",
   "monthly": [
     {
@@ -18,6 +18,58 @@
       "losses": 4,
       "win_rate_pct": 55.6,
       "max_dd_closed_pct": 0.48
+    }
+  ],
+  "equity_curve": [
+    {
+      "date": "2026-12-14",
+      "label": "14 dic",
+      "pct": 0
+    },
+    {
+      "date": "2026-12-14",
+      "label": "14 dic",
+      "pct": 0.57
+    },
+    {
+      "date": "2026-12-18",
+      "label": "18 dic",
+      "pct": 0.79
+    },
+    {
+      "date": "2026-12-21",
+      "label": "21 dic",
+      "pct": 0.87
+    },
+    {
+      "date": "2026-12-24",
+      "label": "24 dic",
+      "pct": 0.71
+    },
+    {
+      "date": "2026-12-29",
+      "label": "29 dic",
+      "pct": 0.22
+    },
+    {
+      "date": "2026-12-30",
+      "label": "30 dic",
+      "pct": 0.03
+    },
+    {
+      "date": "2026-12-30",
+      "label": "30 dic",
+      "pct": -0.11
+    },
+    {
+      "date": "2026-12-31",
+      "label": "31 dic",
+      "pct": 0.91
+    },
+    {
+      "date": "2026-12-31",
+      "label": "31 dic",
+      "pct": 1.58
     }
   ]
 }
