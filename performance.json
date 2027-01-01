@@ -1,13 +1,13 @@
 {
-  "account_pct": 1.29,
+  "account_pct": 0.79,
   "losses": 3,
   "max_dd_closed_pct": 0.98,
-  "note": "Campione piccolo: 5 trade di sistema (core 2, satellite 2, momentum 1) non dimostrano redditività futura. Puoi perdere parte o tutto il capitale.",
+  "note": "Campione piccolo: 5 trade di sistema (core 2, satellite 2, momentum 1) non dimostrano redditivit\u00e0 futura. Puoi perdere parte o tutto il capitale.",
   "open_positions": 0,
   "system_pct": 0.31,
   "system_r": -0.92,
   "trades_closed": 5,
-  "updated_at": "2026-12-31T17:02:14+01:00",
+  "updated_at": "2027-01-01T09:35:00+01:00",
   "win_rate_pct": 40.0,
   "wins": 2
 }
