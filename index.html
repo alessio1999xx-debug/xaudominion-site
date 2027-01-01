@@ -1009,19 +1009,19 @@ body.menu-open{overflow:hidden}
         </div>
         <span class="perf-badge" id="perf-badge">Aggiornamento automatico</span>
       </div>
-      <p class="perf-sub">Copy partito il 14 dicembre 2026. Risultati del conto copy reale, aggiornati automaticamente a ogni operazione chiusa e a ogni prelievo. Solo percentuali e R: niente promesse, numeri in chiaro.</p>
+      <p class="perf-sub">Copy partito il 14 dicembre 2026. Risultati del conto copy reale, aggiornati automaticamente a ogni operazione chiusa e a ogni prelievo. Solo percentuali: niente promesse, numeri in chiaro.</p>
       <div class="perf-grid">
-        <div class="stat"><div class="v gold" id="perf-account">—</div><div class="l">Performance conto totale, prelievi inclusi</div></div>
-        <div class="stat"><div class="v green" id="perf-system">—</div><div class="l">Performance sistema</div></div>
-        <div class="stat"><div class="v" id="perf-trades">—</div><div class="l" id="perf-trades-label">Operazioni chiuse</div></div>
+        <div class="stat"><div class="v gold" id="perf-account">—</div><div class="l">Performance totale, prelievi inclusi</div></div>
+        <div class="stat"><div class="v" id="perf-trades">—</div><div class="l" id="perf-trades-label">Operazioni chiuse totali</div></div>
+        <div class="stat"><div class="v green" id="perf-winrate">—</div><div class="l">Win rate totale</div></div>
         <div class="stat"><div class="v" id="perf-dd">—</div><div class="l">Drawdown massimo su operazioni chiuse</div></div>
       </div>
       <div class="perf-monthly" aria-label="Performance mensile">
         <h4>Performance mensile</h4>
-        <p>Storico mese per mese del copy reale, in stile Myfxbook: solo percentuali e R, prelievi inclusi nella performance del conto.</p>
+        <p>Storico mese per mese del copy reale, in stile Myfxbook: performance totale, prelievi inclusi.</p>
         <div class="perf-table-wrap"><table class="perf-table">
-          <thead><tr><th>Mese</th><th>Conto</th><th>Sistema</th><th>R sistema</th><th>Operazioni</th><th>Win rate</th></tr></thead>
-          <tbody id="perf-monthly-body"><tr><td colspan="6">Caricamento…</td></tr></tbody>
+          <thead><tr><th>Mese</th><th>Performance totale</th><th>Operazioni</th><th>Win rate</th><th>Drawdown max</th></tr></thead>
+          <tbody id="perf-monthly-body"><tr><td colspan="5">Caricamento…</td></tr></tbody>
         </table></div>
       </div>
       <div class="perf-foot">
@@ -1038,9 +1038,9 @@ body.menu-open{overflow:hidden}
           if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
         }).then(function(d){
           set("perf-account", fmt(d.account_pct,2)+"%");
-          set("perf-system", fmt(d.system_pct,2)+"% ("+fmt(d.system_r,2)+"R)");
+          set("perf-winrate", fmt(d.win_rate_pct,1).replace("+","")+"%");
           set("perf-trades", String(d.trades_closed));
-          set("perf-trades-label","Operazioni chiuse · "+d.wins+" vinte, "+d.losses+" perse · win rate "+fmt(d.win_rate_pct,0).replace("+","")+"%");
+          set("perf-trades-label","Operazioni chiuse totali · "+d.wins+" vinte, "+d.losses+" perse");
           set("perf-dd", (typeof d.max_dd_closed_pct==="number"? d.max_dd_closed_pct.toFixed(2).replace(".",",")+"%" : "—"));
           set("perf-open","Posizioni aperte: "+d.open_positions);
           var mb=document.getElementById("perf-monthly-body");
@@ -1050,8 +1050,8 @@ body.menu-open{overflow:hidden}
               function cls(n){return typeof n==="number"?(n<0?"neg":"pos"):"";}
               var label=m.label||m.month||"—";
               var trades=(typeof m.trades_closed==="number"?m.trades_closed:"—")+(typeof m.wins==="number"&&typeof m.losses==="number"?" ("+m.wins+"V / "+m.losses+"P)":"");
-              return "<tr><td>"+label+"</td><td class=\""+cls(m.account_pct)+"\">"+fmt(m.account_pct,2)+"%</td><td class=\""+cls(m.system_pct)+"\">"+fmt(m.system_pct,2)+"%</td><td class=\""+cls(m.system_r)+"\">"+fmt(m.system_r,2)+"R</td><td>"+trades+"</td><td>"+fmt(m.win_rate_pct,0).replace("+","")+"%</td></tr>";
-            }).join(""):"<tr><td colspan=\"6\">Nessun mese chiuso disponibile</td></tr>";
+              return "<tr><td>"+label+"</td><td class=\""+cls(m.account_pct)+"\">"+fmt(m.account_pct,2)+"%</td><td>"+trades+"</td><td>"+fmt(m.win_rate_pct,1).replace("+","")+"%</td><td>"+(typeof m.max_dd_closed_pct==="number"?m.max_dd_closed_pct.toFixed(2).replace(".",",")+"%":"—")+"</td></tr>";
+            }).join(""):"<tr><td colspan=\"5\">Nessun mese chiuso disponibile</td></tr>";
           }
           var dt=new Date(d.updated_at);
           set("perf-updated","Ultimo aggiornamento: "+(isNaN(dt)? d.updated_at :
